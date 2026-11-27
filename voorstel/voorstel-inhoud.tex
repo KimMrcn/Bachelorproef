@@ -1,0 +1,438 @@
+% Werkcontrole vóór indiening: verwerk alle ontvangen promotorfeedback grondig.
+% Controleer ook de ontvankelijkheidschecklist zodra die beschikbaar is.
+%---------- Inleiding ---------------------------------------------------------
+
+\paragraph{Opmerking}
+Dit voorstel bouwt voort op het onderzoeksvoorstel dat in het academiejaar 2025--2026 voor het vak Research Methods samen met Rim Zayed werd uitgewerkt. Het onderwerp en de onderzoeksopzet zijn sindsdien verder afgebakend en aangepast.
+
+\section{Inleiding}
+\label{sec:inleiding}
+
+% Bronstatus: officiële opleidingspagina bevestigt React, Java Spring en vakgebieden.
+% Nog concreet onderbouwen: actuele opdrachtinhoud en de aansluiting van Spring Boot/Maven/MySQL.
+% GitHub documenteert gratis activering voor geverifieerde studenten; geen claim over institutionele verstrekking.
+% De studentenstudie hieronder betreft ChatGPT en onderbouwt geen gebruiksfrequentie bij HOGENT.
+\subsection{Context en doelgroep}
+
+Binnen het traject Full Stack Developer van de bachelor Toegepaste Informatica aan HOGENT ontwikkelen studenten frontend- en backendtoepassingen met gegevensopslag. De opleidingsinformatie noemt React, Java Spring en opleidingsonderdelen voor frontendontwikkeling, webservices en databanken \autocite{hogent2026ti}. Geverifieerde studenten binnen GitHub Education kunnen GitHub Copilot Student gratis activeren \autocite{github2026studentaccess}. Ook elders gebruiken informaticastudenten generatieve AI bij programmeerwerk: volgens \textcite{alpizar2025studentviews} gaf 69\% van de bevraagde Nederlandse hogeschoolstudenten aan deze hulpmiddelen minstens wekelijks te gebruiken om programmeerfouten te vinden en te herstellen.
+
+Dit onderzoek ontwikkelt een herbruikbare benchmark waarmee docenten binnen dit traject AI-gegenereerde full-stacktoepassingen kunnen laten genereren en beoordelen. Docenten bedienen het instrument; studenten gebruiken de resultaten als les- of voorbeeldmateriaal. De benchmark moet uitvoerbaar zijn zonder kennis van de interne code en met beperkte voorkennis van de automatisering. Docenten kunnen een eigen matrix met bevindingen, code en bewijs bespreken of meegeven, zodat studenten zien waar toepassingen tekortschieten en verdere inspectie nodig is. De uitbreidingsprocedure beschrijft welke kennis en ontwikkelactiviteiten nieuwe opdrachten of generatoren vereisen.
+
+\subsection{Probleemstelling en afbakening}
+\label{sec:probleemstelling}
+
+{\color{probleemkleur}
+AI-gegenereerde code kan tekortkomingen bevatten die niet met een eenvoudige uitvoering of een beperkte testset worden opgemerkt. \textcite{tambon2025bugs} identificeerden onder andere verkeerd geïnterpreteerde opdrachten, ontbrekende randgevallen en verwijzingen naar niet-bestaande code-elementen. Bij BackendForge brachten aanvullende controles op bestaande specificaties problemen in toegangscontrole, validatie en gegevensconsistentie aan het licht die de basistests niet detecteerden \autocite{guo2026backendforge}. Deze bevindingen ondersteunen een beoordeling met vooraf vastgelegde eisen en gerichte controles.
+
+Het herkennen en beoordelen van zulke tekortkomingen kan voor beginnende programmeurs moeilijk zijn. Tijdens een programmeeropdracht met studenten uit een inleidende programmeercursus observeerden \textcite{rahe2025students} dat studenten die ChatGPT gebruikten foutieve gegenereerde oplossingen uitvoerden en de chatbot om correcties vroegen, in plaats van zelf de code en de fouten te onderzoeken. De auteurs wijzen op het risico dat studenten onvoldoende expertise hebben om de gegenereerde code kritisch te beoordelen. Dit motiveert rapportage die verwacht gedrag, vastgestelde afwijkingen en bewijs met elkaar verbindt en aanknopingspunten geeft voor gerichte code-inspectie.
+
+Bestaande benchmarks bieden bruikbare onderdelen, maar hun onderzochte toepassingen en beoordelingsopzet vallen niet samen met het beoogde gebruik. BackendForge onderzoekt backenddiensten en omvat geen beoordeling van de samenwerking met een gebruikersinterface \autocite{guo2026backendforge}. \textcite{marceca2026webapps} beoordelen wel volledige webapplicaties, maar selecteren hun toepassingen niet vanuit het traject Full Stack Developer aan HOGENT. De gekozen opdrachten bepalen welke functionaliteit en kwaliteitsrisico's worden onderzocht. \textcite{abdollahi2026benchmarking} pleiten daarom voor een betere aansluiting van benchmarks bij praktische ontwikkelsituaties.
+
+Het vraagstuk is hoe deze evaluatieprocedures kunnen worden verbonden met herhaalde codegeneratie en controleerbare rapportage voor opleidingsgerichte full-stackopdrachten. De besproken studies tonen niet aan hoe die combinatie voor deze context als herbruikbaar instrument kan worden ingericht. Dit onderzoek bepaalt welke onderdelen herbruikbaar zijn, welke aanpassingen nodig zijn en of de keten technisch werkt.
+
+De opdrachtselectie sluit aan bij de functionele kenmerken en technologieën van het traject Full Stack Developer. De opleidingsinformatie ondersteunt frontend- en backendontwikkeling met React en Java Spring \autocite{hogent2026ti}; concrete opleidingsmaterialen vormen de basis voor de verdere selectie. De opdrachten worden niet als representatief voor de volledige opleiding beschouwd.
+\par}
+
+In het beoogde gebruiksscenario stellen docenten opleidingsgericht voorbeeldmateriaal samen via een gedocumenteerde keten van generatie, testen, analyse en rapportage. Dit gebruiksscenario vormt het ontwerpuitgangspunt.
+% Lokale onderbouwing nog aanvullen met concrete informatie van de promotor of een betrokken docent.
+
+Om later hergebruik mogelijk te maken, worden de generatorkoppeling vervangbaar en de opdrachten uitbreidbaar ontworpen. Nieuwe opdrachten vereisen eigen specificaties, kwaliteitseisen en gevalideerde controles; een afwijkende generator kan een nieuwe koppeling vereisen. De uitbreiding blijft beperkt tot React, Java met Spring Boot, Maven en MySQL. De beoordeling betreft geselecteerde eisen voor functionele correctheid, robuustheid, veiligheid en integratie.
+
+De proof of concept (PoC) beproeft de keten met twee opdrachten, GitHub Copilot Student en een tweede codegenerator. Copilot Student wordt gekozen vanwege de gratis toegang voor geverifieerde studenten \autocite{github2026studentaccess}, met automatische modelselectie als vaste configuratie binnen dit abonnement \autocite{github2026modelaccess}. De tweede generator toetst de vervangbaarheid van de koppeling. De volledige Copilot-benchmark omvat vijf opdrachten met elk twintig nieuwe uitvoeringen, gescheiden van de PoC. Controles en resultaatverwerking worden vooraf gevalideerd; het aantal gevonden tekortkomingen is geen succescriterium.
+
+De matrix koppelt eisen aan beoordelingen, frequenties, bewijs en aanwijzingen voor code-inspectie. Ook controles zonder vastgestelde tekortkoming en niet-beoordeelbare uitkomsten blijven zichtbaar. Automatisering en documentatie ondersteunen herhaalde uitvoering van dezelfde procedure; identieke gegenereerde code wordt niet verondersteld.
+
+Een rangschikking van generatoren, vergelijking van promptstrategieën, automatische lokalisatie van precieze codeoorzaken en onderzoek naar leereffecten vallen buiten de afbakening. Na de generatie worden geen aanvullende herstelprompts of handmatige codecorrecties toegepast. Bediening en uitbreiding worden technisch beproefd door de onderzoeker; zelfstandig gebruik door docenten wordt niet met een gebruikersonderzoek vastgesteld. De conclusies blijven beperkt tot de getoetste opdrachten, koppelingen en uitvoeringsomstandigheden.
+
+\subsection{Onderzoeksvragen}
+\label{sec:onderzoeksvragen}
+
+De hoofdonderzoeksvraag luidt: {\color{hoofdvraagkleur}\emph{Hoe kan een herbruikbare, geautomatiseerde benchmark voor docenten worden ontworpen en technisch gevalideerd die full-stacktoepassingen laat genereren en beoordelen voor opdrachten die aansluiten bij het traject Full Stack Developer aan HOGENT, uitbreidbaar is met opdrachten en AI-codegeneratoren, en tekortkomingen, frequenties en aanwijzingen voor code-inspectie in een matrix weergeeft?}}
+
+De probleemdefiniërende deelvragen zijn:
+{\color{pdkleur}
+\begin{enumerate}
+  \item Welke kwaliteitsrisico's op het vlak van functionele correctheid, robuustheid, veiligheid en integratie worden in de literatuur over AI-gegenereerde software gerapporteerd?
+  \item Welke kwaliteitscriteria en eisen bieden bestaande kwaliteitskaders voor de beoordeling van webtoepassingen?
+  \item Welke functionaliteiten, programmeerconcepten en technologieën uit het traject Full Stack Developer aan HOGENT vormen de basis voor de benchmarkopdrachten?
+  \item Welke concrete kwaliteitseisen volgen voor de benchmarkopdrachten uit de opdrachtvereisten, de onderzochte kwaliteitsrisico's en de bestaande kwaliteitskaders?
+\end{enumerate}
+}
+
+De oplossingsgerichte deelvragen zijn:
+{\color{odkleur}
+\begin{enumerate}
+  \item Hoe kan een benchmark worden ontworpen waarmee docenten via een gedocumenteerde werkwijze toepassingen laten genereren en testen, resultaten automatisch laten analyseren en een matrix verkrijgen, met ondersteuning voor nieuwe opdrachten en AI-codegeneratoren?
+  \item Hoe kunnen de geselecteerde kwaliteitseisen worden vertaald naar reproduceerbare controles waarmee kan worden vastgesteld of een gegenereerde toepassing aan de onderzochte eisen voldoet?
+  \item Hoe kunnen testresultaten worden geanalyseerd en geclassificeerd om vast te stellen of de onderzochte eisen worden nageleefd, welke afwijkingen aan de toepassing kunnen worden toegeschreven, hoe vaak tekortkomingen optreden en welke aanknopingspunten voor code-inspectie kunnen worden afgeleid?
+  \item Hoe kunnen eisen, beoordelingen, frequenties, bewijs en aanwijzingen voor code-inspectie worden verwerkt in een matrix die docenten met studenten kunnen bespreken of als uitgewerkt voorbeeld kunnen delen?
+  \item Hoe kan met een proof of concept de werking van de benchmark, de gedocumenteerde bediening, het aansluiten van een andere generator en het toevoegen van een nieuwe opdracht technisch worden gevalideerd?
+\end{enumerate}
+}
+
+\subsection{Onderzoeksdoelstellingen}
+\label{sec:onderzoeksdoelstelling}
+
+Het doel is een herbruikbare benchmark te ontwikkelen en technisch te valideren voor full-stackopdrachten die aansluiten bij het traject Full Stack Developer aan HOGENT. De benchmark automatiseert generatie, bouwen en starten, controles, analyse volgens vastgelegde regels en matrixrapportage. Onvoldoende onderbouwde uitkomsten blijven niet-beoordeelbaar; nader onderzoek wordt afzonderlijk geregistreerd.
+
+Docenten moeten de benchmark zonder kennis van de interne code en met beperkte voorkennis van de automatisering kunnen uitvoeren. Een handleiding, voorbeeldconfiguraties en begrijpelijke meldingen ondersteunen voorbereiding, uitvoering en raadpleging. Ondersteunde opdrachten en generatoren vereisen geen codewijzigingen. Sjablonen ondersteunen nieuwe opdrachten met specificaties, eisen en gevalideerde controles; afwijkende generatoraansturing vereist een aanvullende koppeling. De uitbreidingsprocedure vermeldt benodigde kennis en ontwikkelactiviteiten. Het ontwerpdoel is uitbreiding binnen de gekozen stack zonder wijziging van de gemeenschappelijke benchmarklogica.
+
+Nieuwe uitvoeringen moeten later met andere opdrachten of generatoren kunnen worden toegevoegd, met behoud van eerdere resultaten en zonder dubbeltellingen. Procedure, versies en configuraties worden bewaard; resultaten blijven herleidbaar tot opdracht, generator en instrumentversie. Herhaalbaarheid betreft de procedure.
+
+De deelbare matrix moet per controle de eis, verwacht en waargenomen gedrag, beoordeling en frequentie bij de beoordeelbare uitvoeringen tonen. Zij vermeldt waar een afwijking zichtbaar wordt en, waar onderbouwbaar, welke codeonderdelen inspectie vragen. Bewijs en code blijven toegankelijk; beoordelingen zonder vastgestelde tekortkoming en niet-beoordeelbare uitkomsten blijven herkenbaar. De waargenomen afwijking wordt onderscheiden van de precieze codeoorzaak.
+
+De technische doelstellingen zijn behaald wanneer de controles de bekende correcte en defecte referentiegevallen juist beoordelen, onvoldoende bewijs correct wordt geclassificeerd en beide generatoren daadwerkelijk controles, analyse en rapportage doorlopen. Generatie-, bouw- en startfouten moeten herkenbaar worden afgehandeld. Opslag, frequenties en bewijsverwijzingen moeten overeenkomen met referentie-uitkomsten. De eerste uitbreidingstoets moet afzonderlijk aantonen of een nieuwe opdracht en tweede koppeling zonder wijziging van de gemeenschappelijke logica werken. Eventuele mislukte toetsen en latere verbeteringen blijven als afzonderlijke resultaten gerapporteerd.
+
+De gedocumenteerde installatie-, uitvoerings-, uitbreidings- en exportscenario's moeten technisch doorlopen kunnen worden, met registratie van handelingen en benodigde ondersteuning. De gedeelde matrix en het bewijs moeten zonder nieuwe benchmarkuitvoering raadpleegbaar zijn. De onderzoeker voert deze toetsen uit; zelfstandig gebruik door docenten en leereffecten worden niet empirisch onderzocht. Niet-behaalde doelstellingen blijven in de conclusies zichtbaar.
+
+De literatuurstudie onderbouwt de ontwerpkeuzes; de methodologie beschrijft uitvoering en validatie. Het laatste onderdeel bespreekt de verwachte resultaten en conclusie.
+
+%---------- Stand van zaken ---------------------------------------------------
+
+\section{Literatuurstudie}%
+\label{sec:literatuurstudie}
+
+De literatuurstudie behandelt eerst kwaliteitsrisico's, evaluatiebenaderingen en toetsbare eisen (PD1--PD4), daarna ketenopbouw, uitbreidbaarheid, bediening, testbetrouwbaarheid en rapportage (OD1--OD5). Empirische bevindingen, technische voorbeelden en eigen ontwerpkeuzes worden onderscheiden.
+
+\subsection[Kwaliteitsaspecten en risico's van gegenereerde full-stacktoepassingen]{Kwaliteitsaspecten en risico's\\van gegenereerde\\full-stacktoepassingen}
+
+ISO/IEC 25010:2023 ordent productkwaliteit onder meer in functionele geschiktheid, betrouwbaarheid en informatiebeveiliging. Functionele correctheid betreft juiste resultaten; functionele volledigheid de aanwezigheid van gevraagde functies. Betrouwbaarheid omvat onder meer fouttolerantie en herstelbaarheid; informatiebeveiliging betreft gegevensbescherming en passende toegangsrechten \autocite{iso25010_2023}.
+
+Hier omvat functionele correctheid zowel ontbrekende functies als onjuiste resultaten en is dus ruimer dan het gelijknamige ISO-subkenmerk. Robuustheid betreft geselecteerde afwijkende invoer, grensgevallen en ongeldige toestanden; veiligheid verwijst naar informatiebeveiliging (\emph{security}). Integratie betreft samenwerking en consistente gegevensverwerking tussen gebruikersinterface, backend en databank. Deze overlappende invalshoeken nemen de normindeling niet rechtstreeks over. Onderhoudbaarheid, performantie en toegankelijkheid vallen buiten de beoordeling.
+
+\textcite{tambon2025bugs} analyseerden 333 fouten in code die met CodeGen, PanGu-Coder en Codex werd gegenereerd. Hun taxonomie omvat onder andere onjuist geïnterpreteerde vereisten, ontbrekende randgevallen, verkeerde invoertypen en verwijzingen naar niet-bestaande code-elementen. Deze patronen bieden aanknopingspunten voor controles op gevraagde functies, afwijkende invoer en technische uitvoerbaarheid. De studie onderzoekt geen volledige full-stacktoepassingen en voorspelt niet hoe vaak deze problemen bij de hier gebruikte generatoren zullen optreden.
+
+\textcite{guo2026backendforge} onderzoeken 56 Python-backendopdrachten. Beoordeelde aanvullende tests, afgeleid uit bestaande specificaties, onthullen tekortkomingen in toegangscontrole, invoervalidatie en toestandsafhankelijke gegevensverwerking. De studie is gepubliceerd in Findings of EMNLP 2026 en omvat geen gebruikersinterface. Zij motiveert controles op toegangsrechten, domeinregels en gegevensconsistentie naast de basistests.
+
+\textcite{pearce2022security} onderzochten een vroege versie van GitHub Copilot met 89 scenario's rond bekende beveiligingszwakheden. Ongeveer 40\% van de 1.689 gegenereerde programma's werd als kwetsbaar beoordeeld. De auteurs combineerden automatische analyse met handmatige inspectie. Deze bevinding betreft doelgericht gekozen risicoscenario's en de toenmalige tool; zij is geen schatting voor huidige codegeneratoren. De studie ondersteunt aandacht voor beveiligingsrisico's, terwijl de toepasselijke eisen afhangen van de functionaliteit van een opdracht.
+
+Verkeerd geïnterpreteerde vereisten motiveren functionele controles; ontbrekende randgevallen en invoerproblemen motiveren robuustheidscontroles \autocite{tambon2025bugs,guo2026backendforge}. Toegangsproblemen vragen beveiligingscontroles, toestandsafhankelijke verwerking vraagt controles op consistente wijzigingen \autocite{guo2026backendforge}. Backendbevindingen bewijzen op zichzelf geen integratieproblemen; daarvoor wordt ook onderzoek naar volledige webapplicaties betrokken. Deze koppeling van risico's aan kwaliteitsaspecten is een eigen synthese en voorspelt geen frequenties.
+
+\subsection{Bestaande benaderingen voor de beoordeling van volledige toepassingen}
+
+\textcite{marceca2026webapps} vergelijken Copilot, Cursor en Windsurf bij vijf webapplicaties, met drie generaties per applicatie en tool. De toepassingen gebruiken FastAPI en HTML, CSS en JavaScript, met taakafhankelijke persistentie. De beoordeling omvat frontendinteracties, API-gedrag en persistentie. Dit biedt een voorbeeld van controles die zowel afzonderlijke applicatielagen als hun samenwerking onderzoeken.
+
+Bij tekortkomingen volgen maximaal tien rondes met gerichte herstelprompts. De initiële toepassing wordt afzonderlijk beoordeeld; audits met Lighthouse en SonarQube betreffen de uiteindelijk opgeleverde toepassing \autocite{marceca2026webapps}. De herhaalde generatie en beoordeling over applicatielagen zijn bruikbaar voor dit onderzoek, dat de toepassing na generatie zonder aanvullende herstelprompts beoordeelt. De meerdere tools bieden een evaluatievoorbeeld; een generatorrangschikking valt buiten de eigen afbakening.
+
+BackendForge biedt specificatiegerichte backendcontroles; Marceca et al. betrekken ook gebruikersinterface en persistentie. Deze bouwstenen onderbouwen de controles. De herbruikbare keten en opleidingsgerichte toepassing vragen eigen ontwerpkeuzes.
+
+% Marceca: controleer de afzonderlijke initiële foutaantallen in het replicatiemateriaal.
+% Geen uitspraak over het ontbreken van individuele controlegegevens of uitbreidingsmogelijkheden.
+
+\subsection{Contextgerichte opdrachten en toetsbare kwaliteitseisen}
+
+\textcite{abdollahi2026benchmarking} vergelijken 156 benchmarks voor 32 codegerelateerde taken en signaleren onder meer beperkte dekking van praktijkproblemen. Hun pleidooi voor aansluiting bij praktische ontwikkelsituaties ondersteunt een opdrachtselectie vanuit het beoogde gebruik. Voor dit onderzoek betreft dat functionaliteiten, programmeerconcepten en technologieën die aansluiten bij het traject Full Stack Developer aan HOGENT en herkenbare voorbeelden opleveren voor bespreking met studenten. Deze keuze houdt geen statistische representativiteit voor alle opleidingsopdrachten in.
+
+Opdrachtkenmerken bepalen welke risico's onderzocht kunnen worden. Gebruikersrollen maken bijvoorbeeld controles op toegangsrechten mogelijk; invoergrenzen bieden aanknopingspunten voor validatie. Toestandsovergangen en samenhangende gegevenswijzigingen maken domeinregels en gegevensconsistentie onderzoekbaar. De officiële opleidingsinformatie noemt React en Java Spring en vermeldt onder meer Front-end Web Development, Web Services, Enterprise Web Development: Java en databankvakken \autocite{hogent2026ti}. Dat onderbouwt de keuze voor frontend-, service- en gegevensgerichte opdrachten. De precieze opdrachtregels worden uitgewerkt vanuit concrete opleidingsmaterialen. Spring Boot, Maven en MySQL zijn de gekozen technische invulling; hun aanwezigheid in elk opleidingsonderdeel wordt daarmee niet verondersteld.
+
+% Nog aan te vullen voor PD3: concrete HOGENT-studiefiches, cursusinhouden of
+% opdrachtbeschrijvingen. Presenteer de bovenstaande voorbeelden niet als reeds
+% geverifieerde opleidingsinhoud. Deze brononderbouwing blijft open.
+
+Het verwachte gedrag volgt uit de opdrachtspecificatie en toepasselijke kwaliteitskaders. ISO/IEC 25010 ordent kwaliteitsbegrippen; OWASP ASVS 5.0.0 concretiseert beveiligingseisen voor webapplicaties en webservices \autocite{iso25010_2023,owasp2025asvs}. ASVS-eis 8.2.2 betreft toegang tot afzonderlijke gegevensobjecten; eis 8.3.1 autorisatie in een vertrouwde servicelaag. Bij eigenaarsrechten motiveert dit zowel het proberen te wijzigen van andermans object als rechtstreekse API-aanroepen buiten de gebruikersinterface \autocite{owasp2025asvs}.
+
+Als een opdracht voorschrijft dat gebruikers uitsluitend hun eigen reservaties mogen wijzigen, kan ongeoorloofde toegang worden onderzocht via de eis dat een wijziging aan andermans reservatie wordt geweigerd en de gegevens ongewijzigd blijven. De toegangsregel volgt uit de opdracht; het risico motiveert waarom dit gedrag wordt gecontroleerd. Zo worden de bevindingen uit risico-onderzoek, kwaliteitskaders en opdrachtanalyse samengebracht tot concrete eisen. Daarbij blijft het onderscheid zichtbaar tussen expliciete opdrachtvereisten en aanvullende kwaliteitseisen.
+
+\subsection{Herbruikbaarheid en automatisatie van de benchmark}
+
+\textcite{parnas1972modules} onderscheidt indeling volgens verwerkingsstappen van het afschermen van veranderlijke ontwerpbeslissingen. Bij informatieverberging verbergt een module haar interne keuze achter een interface om wijzigingsgevolgen te beperken. Dit motiveert afzonderlijke generatoraansturing en opdrachtspecifieke controles. Een ketenindeling garandeert echter geen uitbreidbaarheid; wijzigingsproeven moeten aantonen welke afhankelijkheden werkelijk zijn beperkt.
+
+De BigCode Evaluation Harness ondersteunt gecombineerde generatie en evaluatie én beoordeling van opgeslagen gegenereerde code \autocite{bigcode2026harness}. Daardoor kan beoordeling zonder nieuwe generatie worden herhaald. Het framework biedt een technisch voorbeeld voor de ketenopbouw; de vereiste full-stackbeoordeling is daarmee niet zonder aanpassing aangetoond.
+
+Inspect combineert invoergegevens, een oplossingsprocedure (\emph{solver}) en een beoordelingsfunctie (\emph{scorer}) tot een taak, waarbij de solver vervangbaar is \autocite{inspect2026tasks}. Een uitbreidingsinterface vertaalt invoer, instellingen en uitvoer voor modelaanbieders \autocite{inspect2026providers}. Dit illustreert scheiding van gemeenschappelijke evaluatie en generatorafhankelijke onderdelen.
+
+Aansturing van een volledige codeassistent vereist daarnaast overdracht van de opdracht en oplevering van projectbestanden. Voor het eigen ontwerp motiveert dit een gemeenschappelijke overdracht tussen generatie en beoordeling, met afzonderlijke generatoraansturing. De voorbeelden verplichten niet tot integrale overname van een framework; de interface wordt in de methodologie uitgewerkt.
+
+BigCode beschrijft per taak invoer, prompt, referenties, verwerking van gegenereerde uitvoer en resultaatberekening \autocite{bigcode2026harness}. Een nieuwe opdracht vereist dus ook verwacht gedrag en beoordeling. Dit ondersteunt afzonderlijke opdrachtspecificaties en controles, zodat de gemeenschappelijke keten bij uitbreiding kan blijven werken. Eigen proeven moeten dat aantonen. Voor docentgebruik moeten bovendien invoer, stappen en resterende technische handelingen worden beschreven.
+
+Inspect ondersteunt taakparameters en uitvoeringsinstellingen via configuratiebestanden en een startopdracht \autocite{inspect2026tasks}. Dit motiveert bediening via herkenbare instellingen, voorbeeldconfiguraties en invoercontroles. De technische uitwerking en documentatie worden getoetst; zelfstandig gebruik door docenten volgt niet uit deze mogelijkheden.
+
+\subsection{Betrouwbaarheid van controles en technische validatie}
+
+\textcite{barr2015oracle} beschrijven het testorakelprobleem: bepalen of waargenomen gedrag overeenkomt met het verwachte gedrag. Specificaties, modellen en contracten kunnen daarvoor als bron dienen. Voor de benchmark moet het verwachte gedrag daarom uit de eisen worden bepaald, onafhankelijk van één gegenereerde implementatie. Verschillende implementaties kunnen aan dezelfde eis voldoen. Alleen waar technologie of architectuur expliciet is voorgeschreven, mogen zulke implementatiekenmerken zelf het onderwerp van een controle vormen.
+
+\textcite{liu2025testadequacy} onderzoeken de testadequaatheid van HumanEval, MBPP en hun uitgebreidere varianten. Zij vergelijken onder meer regel- en vertakkingsdekking en de detectie van kunstmatig geïntroduceerde codewijzigingen. Hoge regeldekking betekent niet vanzelf dat ook relevante vertakkingen of zulke wijzigingen worden gedetecteerd. Dit ondersteunt de noodzaak om de controles zelf te onderzoeken: het uitvoeren van tests is onvoldoende bewijs dat zij de beoogde tekortkomingen herkennen.
+
+Daarnaast kunnen testuitslagen variëren bij ongewijzigde code. \textcite{luo2014flaky} bespreken onder meer onjuist wachten op asynchrone bewerkingen, afhankelijkheden tussen tests en netwerkproblemen. Dit verschilt van variatie tussen nieuw gegenereerde toepassingen. Een mislukte controle vormt daarom niet automatisch bewijs van een toepassingsfout. De beoordeling vereist voldoende bewijs over de naleving van de onderzochte eis; het kennen van de precieze codeoorzaak is daarvoor niet altijd noodzakelijk.
+
+De technische validatie betreft ook de benchmark als ontwikkeld instrument. \textcite{hevner2004design} benadrukken binnen ontwerpgericht onderzoek dat een artefact moet worden geëvalueerd tegen de eisen en beperkingen van het probleem. Zij noemen onder meer functionele tests en gecontroleerde experimenten als evaluatiemethoden. Voor dit onderzoek ondersteunt dit het onderscheid tussen het verzamelen van resultaten met de benchmark en het aantonen dat de benchmark zelf volgens de vastgelegde eisen werkt.
+
+De eigen validatie gebruikt vooraf onderbouwde correcte en defecte proefgevallen voor de controles en afzonderlijke proeven voor koppelingen, opdrachtuitbreiding en resultaatverwerking. Dit is een eigen uitwerking. Correcte gevallen moeten worden aanvaard en defecte afgekeurd: één van beide aantonen volstaat niet. Zelfs beide bewijzen geen volledige foutdetectie. De methodologie specificeert proefgevallen, beslisregels en acceptatievoorwaarden.
+
+\subsection{Herhaalbaarheid, analyse en traceerbare rapportage}
+
+\textcite{ouyang2025nondeterminism} onderzoeken ChatGPT met 829 programmeerproblemen uit CodeContests, APPS en HumanEval. Herhaalde aanvragen met dezelfde opdracht kunnen verschillen opleveren in code en testuitkomsten; ook een temperatuurwaarde nul garandeert geen deterministische generatie. Deze bevinding motiveert herhaalde uitvoeringen en het onderscheid tussen een herhaalbare procedure en identieke gegenereerde code. De omvang van de variatie kan niet rechtstreeks naar de hier gebruikte generatoren worden overgenomen. Binnen dit onderzoek dienen herhalingen om de verwerking van verschillende gegenereerde toepassingen te beproeven en de vastgestelde tekortkomingen beschrijvend samen te vatten.
+
+Inspect bewaart taak- en modelgegevens, generatieconfiguratie, uitvoeringsstatus, individuele uitkomsten en geaggregeerde resultaten in evaluatielogs \autocite{inspect2026logs}. Dit biedt een voorbeeld voor traceerbare rapportage. De eigen benchmark registreert ook opdracht-, controle- en instrumentversies. Zulke vastlegging ondersteunt hergebruik, zonder identieke uitvoer van externe generatoren te garanderen.
+
+BackendForge rapporteert het aandeel opdrachten waarvoor alle vereiste tests slagen \autocite{guo2026backendforge}; \textcite{marceca2026webapps} rapporteren gemiddelde foutaantallen per applicatie en fouten per functioneel gebied. Deze samenvattingen tonen op zichzelf geen terugkerende tekortkomingen per eis. Daarom wordt hier een matrix per opdracht en controle ontworpen, met toegang tot afzonderlijke beoordelingen, code en bewijs. Docenten moeten een geselecteerde reeks als voorbeeldmateriaal kunnen delen zonder dat studenten generatiediensten aansturen.
+
+De Inspect-viewer maakt beoordelingen en metadata raadpleegbaar en kan met evaluatielogs worden gebundeld om resultaten te delen \autocite{inspect2026viewer}. Dit voorbeeld ondersteunt een exporteerbare matrix met code en bewijs, waarvan het formaat in de PoC wordt beproefd.
+
+De matrix onderscheidt vastgestelde tekortkomingen, controles zonder vastgestelde tekortkoming en niet-beoordeelbare uitkomsten. Frequenties worden gekoppeld aan de beoordeelbare uitvoeringen, met behoud van het totale aantal uitvoeringen en de redenen voor niet-beoordeelbaarheid. Frequentie is geen maat voor ernst; verschillende uitvoeringsvoorwaarden of inhoudelijk gewijzigde controles mogen niet zonder verantwoording worden samengevoegd. Dit zijn rapportagekeuzes voor dit onderzoek. De telregels worden uitgewerkt in de methodologie.
+
+Een falende handeling of API-aanroep kan tonen waar een afwijking zichtbaar wordt, maar bewijst niet welk codeonderdeel haar veroorzaakt. De rapportage koppelt bevindingen daarom aan functionaliteit en waargenomen gedrag; codeverwijzingen zijn onderbouwde aanknopingspunten voor inspectie. Automatische lokalisatie van de precieze oorzaak valt buiten de afbakening.
+
+\subsection{Synthese voor het benchmarkontwerp}
+
+De besproken literatuur motiveert een beoordeling op basis van expliciete opdrachtvereisten en aanvullende kwaliteitscriteria, met controles over de betrokken applicatielagen. Variatie in codegeneratie vraagt om herhaalde generaties en vastgelegde uitvoeringsomstandigheden; mogelijke tekortkomingen in tests vragen om afzonderlijke validatie van de controles. De voorbeelden van evaluatieframeworks en modulariteit bieden aanknopingspunten voor vervangbare koppelingen en opdrachtuitbreiding, waarvan de werking in het eigen instrument nog moet worden aangetoond. Traceerbare opslag verbindt de uiteindelijke matrix met eisen, afzonderlijke beoordelingen en bewijs. Deze inzichten vormen het vertrekpunt voor de ontwerpafwegingen en technische validatie in de methodologie. Zij onderbouwen de ontwerpkeuzes, maar bewijzen nog niet dat de benchmark zelfstandig bruikbaar is voor docenten.
+
+% Broncontrole behouden en aangevuld, 2026-11-26:
+% Bestaande bronnen: ISO officiële pagina/GSO-preview; Pearce auteurspreprint;
+% Barr auteurstekst; ASVS release 5.0.0; Tambon auteurspreprint/abstract;
+% BackendForge: gepubliceerde ACL-PDF gecontroleerd, secties 3.2--3.4, 4.1 en 5.1--5.2;
+% deze ondersteunt de aangehaalde Python-taken, contractgerichte testuitbreiding,
+% toegangscontrole, validatie, toestandsconsistentie en all-pass-maat. De oude
+% arXiv-versie was bij deze actualisering niet opnieuw toegankelijk; geen
+% volledige versie-voor-versievergelijking geclaimd.
+% Ouyang HTML v2; Luo auteurs-PDF; Marceca auteurstekst. Marceca-metadata
+% en pagina's 2665--2676 bevestigd in de universitaire repository; die biedt geen fulltext.
+% Liu: abstract/preview gecontroleerd, volledige artikeltekst nog raadplegen.
+% Abdollahi: abstract/auteursrepository gecontroleerd, volledige gepubliceerde tekst
+% nog raadplegen. HOGENT-documentatie voor PD3 blijft aan te vullen.
+% Nieuwe bronnen: officiële Inspect-documentatie Tasks, Model APIs en Log Files;
+% BigCode README en docs/guide.md; Hevner volledige tekst, sectie Guideline 3
+% en tabel 2 (pp. 85--86). Technische voorbeelden bewijzen geen overdraagbaarheid
+% naar Copilot/full-stackprojecten; die wordt in de eigen PoC getoetst.
+% De eigen classificatie, rapportagekeuzes en validatieproeven zijn gevolgtrekkingen,
+% geen letterlijk overgenomen taxonomie of reeds gevalideerde procedure.
+
+%---------- Methodologie ------------------------------------------------------
+\section{Methodologie}%
+\label{sec:methodologie}
+
+Het ontwerpgerichte onderzoek ontwikkelt en valideert de benchmark tegen vooraf bepaalde eisen \autocite{hevner2004design}. Literatuur- en documentstudie onderbouwen het ontwerp, waarna controles en keten in een PoC worden beproefd. Vervolgens wordt de volledige Copilot-benchmark uitgevoerd. De validatie betreft technische werking en gedocumenteerde gebruiksscenario's; gebruiksgemak bij docenten en leereffecten worden niet empirisch gemeten.
+
+\subsection{Literatuur- en documentstudie}
+\label{sec:methodologie-literatuur}
+
+Voor PD1 en PD2 wordt gericht gezocht naar empirisch onderzoek over kwaliteitsrisico's van AI-gegenereerde software, evaluatie van volledige webtoepassingen en toepasselijke kwaliteitskaders. Zoekplatformen zijn ACM Digital Library, IEEE Xplore en Google Scholar; arXiv en auteursrepositories worden gebruikt om beschikbare volledige teksten te raadplegen. Zoektermen combineren onder meer \emph{LLM code generation}, \emph{full-stack}, \emph{web application}, \emph{benchmark}, \emph{software defects} en \emph{test adequacy}. Voor OD1--OD5 worden deze aangevuld met termen voor evaluatieframeworks, uitbreidbaarheid, testorakels en reproduceerbare uitvoering.
+
+Bronnen moeten bijdragen aan de vier kwaliteitsaspecten, het ontwerp of de validatie. Per bron worden context, methode, bevindingen en beperkingen geregistreerd en wordt de kwaliteit beoordeeld met de CRAAP-criteria: actualiteit, relevantie, autoriteit, juistheid en doel. Recent onderzoek krijgt voorrang bij empirische AI-bevindingen; oudere literatuur blijft bruikbaar voor fundamentele ontwerp- en testprincipes. Wetenschappelijke publicaties onderbouwen empirische en methodologische claims, officiële normen en projectdocumentatie de kwaliteitscriteria en technische voorbeelden. Preprints blijven als zodanig herkenbaar. Beweringen worden met de oorspronkelijke bron vergeleken; bij technische documentatie worden versie en raadpleegdatum vastgelegd. Inhoudelijk irrelevante bronnen, ongefundeerde productclaims en uitsluitend algemene modelrangschikkingen worden uitgesloten. Zoekdatum, zoekopdracht en selectiereden worden bijgehouden. De gerichte literatuurstudie claimt geen volledige dekking.
+
+Voor PD3 worden HOGENT-studiefiches, cursusinhouden en opdrachtbeschrijvingen geanalyseerd, met bronvermelding per geselecteerd opdrachtkenmerk. Voor PD4 worden die kenmerken verbonden met opdrachtvereisten, kwaliteitsrisico's en toepasselijke criteria: de opdracht bepaalt de functionaliteit, aanvullende criteria preciseren het verwachte gedrag. Dit levert de koppeling van opleidingscontext naar opdrachtkenmerk, eis en controle. Voor OD1--OD5 worden evaluatieframeworks en testmethoden onderzocht, inclusief configuratie, uitbreiding en rapportagedeling. Technische mogelijkheden gelden daarbij niet als bewijs van gebruiksgemak.
+
+\subsection{Onderzoeksomvang en opdrachtspecificaties}
+\label{sec:methodologie-opdrachten}
+
+De volledige benchmark omvat vijf afgebakende full-stackopdrachten in React, Java met Spring Boot, Maven en MySQL. Twee van deze opdrachten worden eerst in de PoC gebruikt. Eén daarvan ondersteunt de eerste inrichting; de andere wordt via de voorziene uitbreidingswijze toegevoegd en dient als eerste uitbreidingstoets. De overige drie opdrachten worden eveneens via de opdrachtstructuur opgenomen en vóór de volledige benchmark gevalideerd. De opdrachten worden doelgericht gekozen op herkenbare functionaliteit en situaties waarin de geselecteerde risico's onderzocht kunnen worden; zij vormen geen representatieve steekproef van het hele opleidingstraject.
+
+Het aantal controlepunten wordt per opdracht afgeleid uit de vereisten en geselecteerde kwaliteitsrisico's, zonder vooraf een maximum vast te leggen. De vijf opdrachten bieden variatie in functionele kenmerken, zoals toegangsrechten, invoervalidatie, toestandsovergangen en samenhangende gegevenswijzigingen. De controles bestrijken functionele correctheid, robuustheid, veiligheid en integratie; eventuele overlap wordt geregistreerd. Meerdere testgevallen kunnen verschillende situaties voor één controlepunt onderzoeken. Iedere opgenomen controle moet inhoudelijk onderbouwd en met referentiegevallen gevalideerd zijn.
+
+Elke opdracht krijgt een versiegebonden specificatie met functionaliteit, gebruikersrollen, domeinregels, invoervoorwaarden, foutafhandeling en technische bouw- en startvoorwaarden. Vereisten worden zoveel mogelijk als observeerbaar gedrag beschreven. Voorgeschreven API-contracten of andere technische afspraken zijn onderdeel van de meegedeelde specificatie, zodat de controles geen verborgen implementatiekeuzes afdwingen. Per aanvullende kwaliteitseis wordt vastgelegd of die aan de generator wordt meegedeeld. Niet-meegedeelde criteria worden in de rapportage onderscheiden van opdrachtvereisten.
+
+De PoC omvat twee opdrachten maal twee generatoren maal vijf uitvoeringen: twintig generaties. De volledige benchmark omvat vijf opdrachten maal twintig nieuwe uitvoeringen met Copilot Student: honderd generaties. De PoC-opdrachten behoren tot deze vijf, maar hun eerdere uitvoeringen tellen niet mee. De tweede generator blijft beperkt tot de PoC. Samen zijn dit honderdtwintig generaties, exclusief referentiegevallen, ontwikkelproeven en diagnostische herbeoordelingen. De PoC registreert doorlooptijd, dienstlimieten, kosten en benodigde opvolging voor de planning. De aantallen dienen technische beproeving en beschrijvende rapportage, zonder representativiteitsclaim voor alle gegenereerde toepassingen.
+
+Een bestaande Python-implementatie bevat opdrachtspecificaties, Copilot-aansturing, controles, MySQL-opslag en resultaatverwerking. Bij de start wordt bepaald welke onderdelen worden hergebruikt, aangepast of vervangen om te voldoen aan eisen voor vervangbare koppelingen, opdrachtuitbreiding, docentbediening en deelbare rapportage. Deze code is een ontwikkelstartpunt en vervangt de validatie niet.
+
+\subsection{Ontwerp van de geautomatiseerde benchmark}
+\label{sec:methodologie-benchmark}
+
+Voor OD1--OD4 worden hergebruik van evaluatieframeworks, aanpassing van de bestaande implementatie en eigen ontwikkeling afgewogen voor generatoraansturing, opdrachtuitbreiding, beoordeling van opgeslagen code en deelbare rapportage. Criteria zijn full-stackondersteuning, benodigde aanpassingen, afhankelijkheden en onderhoud. BigCode en Inspect zijn mogelijke bouwstenen en technische referenties. Kansrijke onderdelen worden zo nodig beperkt beproefd; keuzes en motieven worden vastgelegd.
+
+Voor OD1 worden drie veranderlijke onderdelen onderscheiden: de generatorkoppeling, de opdrachtdefinitie met controles en de gemeenschappelijke verwerking. De gemeenschappelijke logica omvat de planning van uitvoeringen, de overdracht van gegenereerde projectbestanden, het aanroepen van bouw-, start- en controlestappen, de opslag van beoordelingen en het samenstellen van de matrix. Generatorspecifieke authenticatie, aanroepen en uitvoerafhandeling blijven binnen de koppeling. Opdrachtspecifieke gegevens, controles en benodigde configuratie worden afzonderlijk opgenomen. Dit is de grens waartegen vervangbaarheid en uitbreidbaarheid worden getoetst.
+
+Elke generatorkoppeling ontvangt de opdrachtspecificatie, uitvoeringsinstellingen en een lege werkmap. Zij levert de projectbestanden, generatiestatus en beschikbare metadata op volgens een gemeenschappelijke afspraak. GitHub Copilot Student wordt gebruikt met automatische modelselectie. De tweede generator wordt vóór de integratie geselecteerd op geautomatiseerde aanstuurbaarheid, toegang binnen de beschikbare omgeving, mogelijkheden om bestanden op te leveren en beschikbare middelen. De gekozen tool, versie en beperkingen worden vastgelegd. De toets betreft een andere generatorkoppeling, niet uitsluitend het kiezen van een ander model binnen Copilot. Reeds in de eerste ontwikkelfase wordt zonder hoofdmetingen getoetst of de gekozen Copilot-aansturing binnen het gebruikte account nieuwe sessies, automatische modelselectie, bestandsuitvoer en een herkenbare eindstatus ondersteunt. De bestaande aansturing wordt daarbij opnieuw gecontroleerd tegen actuele tool- en accountvoorwaarden. Als een voorwaarde ontbreekt, wordt de beperking vroeg vastgelegd en met de promotor besproken voordat verdere uitvoeringen worden gepland.
+
+Python verzorgt aansturing en resultaatverwerking, Docker afgebakende applicatie- en databankomgevingen, Playwright browserhandelingen en HTTP-aanvragen de API-controles. Zo nodig volgen databankcontroles. Git bewaart opdracht-, controle- en configuratieversies. Een databank bewaart beoordelingen, gekoppeld aan projectbestanden, logs en bewijs via unieke identificaties. Herverwerking van dezelfde uitvoering mag geen nieuwe generatie tellen. Een herkenbare reeksidentificatie laat docenten hun matrix selecteren zonder reeksen te vermengen. De PoC toetst of deze middelen de uitvoering ondersteunen.
+
+\subsection{Bediening, uitbreiding en rapportage voor docenten}
+\label{sec:methodologie-docentgebruik}
+
+Via één gedocumenteerd startpunt kiest de docent opdracht, ondersteunde generator, aantal uitvoeringen en reeksnaam. Voorbeeldconfiguraties en controles op afhankelijkheden, verplichte instellingen en koppelingen ondersteunen de voorbereiding. De benchmark toont voortgang, geeft bij ontbrekende invoer een concrete vervolgstap en vermeldt de matrixlocatie. Ondersteunde combinaties vereisen geen codewijzigingen. Een grafische interface wordt niet vooraf verplicht gesteld.
+
+Sjablonen en uitgewerkte voorbeelden ondersteunen opdracht- en generatoruitbreiding. Een opdracht omvat specificaties, kwaliteitseisen, testgegevens en gevalideerde controles. Een generator gebruikt instellingen binnen een bestaande koppeling of, bij afwijkende aansturing, een nieuwe koppeling volgens de interface. Per stap worden benodigde kennis en ondersteuning vermeld. De procedure beperkt de drempel, maar nieuwe controles en koppelingen vereisen technische uitwerking.
+
+De docent kan een gekozen matrix exporteren met code, bewijs en een toelichting op statussen en frequenties. Per voorbeeld worden eis, waargenomen gedrag en aanknopingspunten voor inspectie getoond. Het materiaal is zonder nieuwe benchmarkuitvoering bespreekbaar en deelbaar met studenten.
+
+\subsection{Generatieprotocol en beoordelingscontroles}
+\label{sec:methodologie-controles}
+
+Iedere generatie start in een nieuwe sessie en een afzonderlijke, lege werkmap. Alleen de vastgelegde opdrachtspecificatie, instructies en toegestane hulpmiddelen worden beschikbaar gemaakt. Controlescripts, concrete testgegevens en referentiegevallen blijven buiten het bereik van de generator. Beschikbare geheugen- en projectinstructies worden gecontroleerd en hun instellingen gedocumenteerd. Dit beperkt overdracht tussen uitvoeringen, zonder te beweren dat alle interne toestand van een externe dienst controleerbaar is.
+
+De gegenereerde toepassingen worden gebouwd en uitgevoerd in een afgebakende testomgeving met uitsluitend synthetische testgegevens. Bestandstoegang en rechten worden beperkt; persoonlijke bestanden, accountgegevens en aanmeldgegevens van generatoren zijn niet beschikbaar voor de beoordelingsomgeving. Netwerktoegang wordt beperkt tot wat voor afhankelijkheden en testdiensten noodzakelijk is, met onderscheid tussen bouw en uitvoering. Docker wordt als isolatiemiddel gebruikt; de toegestane mounts, verbindingen en rechten worden vastgelegd en in de PoC gecontroleerd.
+
+Vooraf worden een eindconditie voor de generatie, tijdslimiet en omgang met dienstonderbrekingen bepaald. Bij afronding of het bereiken van de limiet wordt de opgeleverde code ongewijzigd bewaard. Tijdens de generatie mag de assistent binnen de toegestane hulpmiddelen zelf bouwen en herstellen. Daarna worden geen aanvullende herstelprompts gegeven of handmatige correcties uitgevoerd. Ook onvolledige generaties en niet-uitvoerbare projecten blijven geregistreerd. Alleen daadwerkelijk beschikbare informatie over model en configuratie wordt opgeslagen.
+
+Voor OD2 wordt elke eis vertaald naar een controlepunt met bron, kwaliteitsaspect, beginvoorwaarden, handelingen, verwacht gedrag en benodigd bewijs. Eén controlepunt betreft bij voorkeur één afzonderlijk toetsbare eis; meerdere tests kunnen situaties voor diezelfde eis onderzoeken. De databank en andere toestand worden volgens de vastgelegde beginvoorwaarden geïnitialiseerd, zodat uitkomsten niet afhankelijk zijn van een eerdere uitvoering of test. Testdata en opstartvolgorde behoren tot het beoordelingsprotocol.
+
+De beoordeling controleert eerst of de toepassing onder de voorgeschreven voorwaarden kan worden gebouwd en gestart. Daarna volgen de uitvoerbare controles via gebruikersinterface, API en databank. Logs, relevante HTTP-responsen, waargenomen gegevenswijzigingen en waar nodig schermafbeeldingen vormen het bewijs. Een aan de toepassing toeschrijfbare bouw- of startfout wordt als blokkerende tekortkoming geregistreerd. Andere controles die daardoor niet uitgevoerd kunnen worden, krijgen de status niet-beoordeelbaar; de blokkering bewijst geen afzonderlijke schending van elke functionele eis. Een omgevingsfout is evenmin automatisch een toepassingsfout.
+
+\subsection{Proof of concept en technische validatie}
+\label{sec:methodologie-validatie}
+
+Voor OD5 beproeft de PoC controles, keten, uitbreidingen, resultaatverwerking en bediening. Verwachte uitkomsten en acceptatievoorwaarden worden vóór elke proef vastgelegd. Afwijkingen leiden tot onderzoek, zo nodig aanpassing en herhaling. Ontwikkel- en PoC-resultaten blijven gescheiden van de definitieve reeks.
+
+\paragraph{Controles en classificatie.}
+Per controlepunt wordt minstens een bekend correct en een bekend defect geval gebruikt. De verwachte beoordeling wordt vooraf uit de eis afgeleid en met afzonderlijke inspectie of een onafhankelijke handeling onderbouwd. Bij een defect geval wordt bijvoorbeeld bewust een toegangsregel of invoervoorwaarde geschonden. Hetzelfde proefproject mag meerdere controlepunten ondersteunen, mits de verwachte uitkomst per controle vaststaat. Daarnaast worden gerichte omgevings- en controlefouten en gevallen met onvoldoende bewijs aangeboden. De geregistreerde beoordelingen moeten overeenkomen met de referentie-uitkomsten. Gemiste tekortkomingen en onterechte afkeuringen worden geregistreerd en onderzocht.
+
+\paragraph{Volledige keten en generatorkoppelingen.}
+De twee PoC-opdrachten worden elk vijf keer met GitHub Copilot Student en vijf keer met de tweede generator uitgevoerd: tien uitvoeringen per opdracht en twintig in totaal. Beide generatoren moeten deze opdrachten via de gemeenschappelijke keten kunnen doorlopen. Per generator is minstens één uitvoering nodig waarin werkelijk controles worden uitgevoerd en de uitkomsten via analyse en opslag in de matrix terechtkomen. De gegenereerde toepassing hoeft niet alle controles te doorstaan. Correcte verwerking van uitsluitend mislukte generaties volstaat niet als bewijs voor een werkende volledige keten. Foutafhandeling wordt afzonderlijk beproefd met generatie-, bouw-, start- en controlefouten. Voor de eerste vervangbaarheidstoets zijn alleen generatorspecifieke bestanden en configuratie toegestaan. Ook eventuele wijzigingen buiten die grens worden geregistreerd en betekenen dat dit ontwerpdoel bij die toets niet is behaald.
+
+\paragraph{Uitbreiding met een nieuwe opdracht.}
+Vóór de eerste uitbreiding worden de gemeenschappelijke code, interfaces en toegestane wijzigingen vastgelegd. Daarna wordt de aanvullende opdracht met specificatie, eisen, testgegevens, controles en configuratie toegevoegd en met beide generatoren verwerkt. De eerste toets registreert of dit lukt zonder wijziging van de gemeenschappelijke uitvoerings-, beoordelings-, opslag- en rapportagelogica. Ook een mislukte toets blijft als afzonderlijk resultaat bewaard, inclusief benodigde wijzigingen en hun reden. Een al in de gemeenschappelijke logica verwerkte opdracht geldt niet als onafhankelijke uitbreidingstoets.
+
+Tijdens de ontwikkeling mogen gebreken worden hersteld en proeven worden herhaald. De oorspronkelijke uitkomst, de aangepaste instrumentversie en de herhaalde toets worden afzonderlijk gerapporteerd. Een geslaagde herhaling toont de werking van de verbeterde versie voor die opdracht aan, maar vervangt het bewijs van de eerste toets niet en bewijst geen uitbreidbaarheid naar alle onbekende opdrachten. Voor de tweede generatorkoppeling geldt dezelfde registratie van uitgangsversie, toegestane wijzigingen, eerste uitkomst en eventuele herhaling.
+
+\paragraph{Resultaatverwerking, bewijs en hergebruik.}
+Vooraf samengestelde beoordelingsgegevens leveren bekende aantallen, frequenties en verwijzingen op. Hiermee worden opslag, classificatie, matrixweergave en koppeling aan de juiste code en bewijsbestanden getoetst. Ook nul beoordeelbare uitvoeringen, herverwerking van dezelfde uitvoering en toevoeging van nieuwe uitvoeringen worden gecontroleerd. Eerdere resultaten moeten behouden blijven en dubbeltellingen mogen niet ontstaan. Aanwijzingen voor code-inspectie worden nagekeken op overeenstemming met de onderzochte functionaliteit en handeling. Waar specifieke codeonderdelen worden genoemd, wordt hun relevantie onderbouwd; ook ontbrekende implementatie kan een aanknopingspunt vormen.
+
+\paragraph{Gedocumenteerde bediening en delen van voorbeelden.}
+De onderzoeker doorloopt op een opnieuw ingerichte omgeving de scenario's uit de docentenhandleiding: installeren, configureren, uitvoeren met een bestaande opdracht en generator, wisselen van selectie, toevoegen via de sjablonen en exporteren van een eigen matrix. Vooraf vastgelegde onvolledige of ongeldige configuraties moeten een herkenbare melding met een vervolgstap opleveren. Routine-uitvoering en rapportexport mogen geen aanpassing van programmacode of aanvullende, ongedocumenteerde handelingen vereisen. Bij opdracht- en generatoruitbreiding worden de benodigde wijzigingen en technische kennis afzonderlijk geregistreerd. De export wordt vanuit een andere map of beoordelingsomgeving geopend om te controleren of bewijs- en codeverwijzingen werken zonder toegang tot de oorspronkelijke werkmap. Deze doorloop door de onderzoeker toetst technische uitvoerbaarheid en documentatie, niet het zelfstandige gebruiksgemak voor de beoogde docent.
+
+Vóór de definitieve uitvoeringsreeks wordt vastgelegd welke onderdelen voldoende betrouwbaar functioneren om geldige beoordelingen op te leveren. De gebruikte controles moeten hun referentiegevallen juist beoordelen en opslag en bewijsverwijzingen moeten controleerbaar werken. De stand van beide koppelingen, de opdrachtuitbreiding, bediening en rapportexport wordt afzonderlijk gerapporteerd. Als een onderdeel zijn doelstelling niet behaalt, wordt het bijgesteld of wordt de uitvoeringsreeks expliciet begrensd. De beperking en de gevolgen voor de beantwoording van de onderzoeksvragen blijven zichtbaar; een beperkte reeks geldt niet als volledige validatie van twee generatoren of van uitbreidbaarheid. Daarmee wordt technische gereedheid voor uitvoeringen onderscheiden van het behalen van alle ontwerpdoelstellingen.
+
+\subsection{Herhaalde uitvoering, analyse en matrix}
+\label{sec:methodologie-hoofdmetingen}
+\label{sec:methodologie-vergelijkingsmatrix}
+
+Na de PoC en opdrachtvalidatie worden opdracht-, controle- en instrumentversies vastgelegd. Copilot Student genereert elk van de vijf opdrachten twintig keer met automatische modelselectie: honderd afzonderlijke generaties volgens hetzelfde protocol, telkens vanuit een nieuwe sessie en lege werkmap. De PoC-opdrachten krijgen nieuwe uitvoeringen; PoC-gegevens en de tweede generator blijven buiten deze reeks. Alle geplande pogingen worden geregistreerd, ook bij generatie-, bouw- of startfouten. Mislukte toepassingen worden niet vervangen om twintig werkende toepassingen te verkrijgen. Dienst- en infrastructuuronderbrekingen worden volgens het vooraf vastgelegde protocol afgehandeld en blijven traceerbaar. Frequenties betreffen de beoordeelbare uitkomsten per controle; de noemer is niet automatisch twintig.
+
+Voor OD3 worden uitkomsten automatisch geclassificeerd volgens vooraf vastgelegde regels. Een geldige test die een schending aantoont, levert voor dat controlepunt een vastgestelde tekortkoming op. Zonder aangetoonde schending wordt alleen \emph{geen tekortkoming vastgesteld} geregistreerd wanneer het vereiste bewijs beschikbaar is. Anders is de uitkomst \emph{niet-beoordeelbaar}, met een reden. Niet-uitgevoerde tests blijven herkenbaar. Het ontbreken van de precieze codeoorzaak maakt een reeds aangetoonde schending niet op zichzelf niet-beoordeelbaar.
+
+Niet-beoordeelbare uitkomsten worden door de onderzoeker afzonderlijk onderzocht. De automatische classificatie blijft bewaard. Een gemotiveerde herbeoordeling krijgt een eigen registratie met het gebruikte bewijs, de beoordelingswijze en een verwijzing naar het oorspronkelijke resultaat. Diagnostische heruitvoering verandert de gegenereerde code niet en telt niet als nieuwe generatie. De matrix maakt onderscheid tussen automatische en herbeoordeelde resultaten. Voor de actuele telling telt per uitvoering en controle één geldige beoordeling; een gewijzigde controle leidt tot een nieuwe beoordelingsversie en zo nodig herbeoordeling van de bewaarde code.
+
+Per opdracht, controlepunt, generator en configuratie is de frequentie het aantal uitvoeringen met een vastgestelde tekortkoming gedeeld door het aantal beoordeelbare uitvoeringen. Meerdere falende tests voor dezelfde eis tellen als één uitvoering met een tekortkoming. Bij nul beoordeelbare uitvoeringen is de frequentie niet bepaald. Teller, noemer, totaal aantal uitvoeringen en niet-beoordeelbare uitkomsten met hun redenen worden samen getoond. Resultaten van verschillende generatoren of inhoudelijk verschillende beoordelingsversies worden niet ongemerkt samengevoegd. De frequenties beschrijven de beoordeelbare uitvoeringen; zij vormen geen algemene foutkans of maat voor ernst.
+
+Voor OD4 wordt de matrix automatisch uit opgeslagen gegevens samengesteld. De docent selecteert opdrachten, uitvoeringen en generatorconfiguraties en bewaart die selectie bij de rapportage. Per controle toont de matrix eis, verwacht en waargenomen gedrag, beoordeling en frequentie, met verwijzingen naar uitvoering, code, bewijs en versies. Zij vermeldt de functionaliteit en handeling waar een afwijking zichtbaar werd en, waar onderbouwbaar, codeonderdelen voor inspectie. Waargenomen probleem en vastgestelde codeoorzaak blijven onderscheiden. De export bevat matrix, statustoelichting, code en bewijs en moet zonder nieuwe uitvoering of generatoraccounts raadpleegbaar zijn.
+
+Inhoudelijk vergelijkbare controles kunnen tussen opdrachten worden verbonden, met vermelding van verschillen in voorwaarden. Eén programmeerfout kan meerdere controles beïnvloeden; de bevindingen worden daarom zonder oorzaakanalyse niet opgeteld als unieke programmeerfouten. Naast de matrix wordt gerapporteerd welke validatieproeven geslaagd zijn, welke wijzigingen nodig waren voor een nieuwe koppeling of opdracht en welke beperkingen het instrument heeft. Dat bewijs vormt de basis om de hoofdonderzoeksvraag te beantwoorden.
+
+\subsection{Visualisatie van de onderzoeksaanpak}
+\label{sec:methodologie-visualisatie}
+
+De onderzoeksaanpak wordt op twee niveaus weergegeven. Figuur~\ref{fig:onderzoeksproces} toont de ontwikkeling en validatie van het instrument, met terugkoppeling naar het ontwerp. Figuur~\ref{fig:benchmarkflow} toont één geautomatiseerde uitvoering. Het afzonderlijke onderzoek van niet-beoordeelbare uitkomsten volgt op de automatische registratie en is beschreven in de voorgaande paragraaf.
+
+% De schema's gebruiken uitsluitend picture, xcolor en graphicx uit de documentclass.
+% Daardoor zijn geen nieuwe packages of externe afbeeldingsbestanden nodig.
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\setlength{\unitlength}{1mm}%
+\begin{picture}(88,129)
+\put(1,113){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{1. Literatuur en opleidingsdocumenten}\\Risico's, kwaliteitseisen en ontwerpkeuzes\\PD1--PD4; onderbouwing OD1--OD5}}}
+\put(30,113){\vector(0,-1){6}}
+\put(1,92){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{2. Ontwerp en ontwikkeling}\\Bediening, opdrachten en koppelingen\\Controles en keten; OD1--OD2}}}
+\put(30,92){\vector(0,-1){6}}
+\put(1,71){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{3. PoC en technische validatie}\\2 opdrachten x 2 generatoren x 5 runs\\Uitbreidingen en bediening; OD5}}}
+\put(30,71){\vector(0,-1){6}}
+\put(1,54){\color{pdkleur}\framebox(58,11){\parbox{54mm}{\centering\scriptsize\textbf{Keten gereed voor uitvoeringen?}}}}
+\put(30,54){\vector(0,-1){9}}
+\put(32,48){\scriptsize ja}
+\put(1,29){\color{hoofdvraagkleur}\framebox(58,16){\parbox{54mm}{\centering\scriptsize\textbf{4. Herhaalde uitvoeringen}\\Vijf opdrachten, Copilot: elk 20 runs\\Automatische analyse en opslag; OD1--OD3}}}
+\put(30,29){\vector(0,-1){6}}
+\put(1,5){\color{hoofdvraagkleur}\framebox(58,18){\parbox{54mm}{\centering\scriptsize\textbf{5. Matrix en onderzoeksbevindingen}\\Deelbare matrix met voorbeelden; OD4\\Werking en grenzen van het instrument; OD5}}}
+\put(59,59){\line(1,0){13}}
+\put(61,61){\scriptsize nee}
+\put(72,59){\vector(0,1){12}}
+\put(63,71){\color{odkleur}\framebox(18,15){\parbox{16mm}{\centering\scriptsize Bijstellen\\of begrenzen;\\eerste toets\\bewaren}}}
+\put(72,86){\line(0,1){14}}
+\put(72,100){\vector(-1,0){13}}
+\put(81,78){\line(1,0){5}}
+\put(86,78){\line(0,-1){64}}
+\put(86,14){\vector(-1,0){27}}
+\put(63,27){\scriptsize Beperkingen}
+\put(63,23){\scriptsize rapporteren}
+\end{picture}%
+}
+\caption{Onderzoeksproces voor de ontwikkeling en technische validatie van de benchmark.}
+\label{fig:onderzoeksproces}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\setlength{\unitlength}{1mm}%
+\begin{picture}(84,144)
+\put(2,128){\color{hoofdvraagkleur}\framebox(78,14){\parbox{74mm}{\centering\scriptsize\textbf{Docent kiest opdracht en generator}\\Nieuwe sessie en lege werkmap per generatie}}}
+\put(21,128){\vector(0,-1){8}}
+\put(61,128){\vector(0,-1){8}}
+\put(2,107){\color{odkleur}\framebox(37,13){\parbox{33mm}{\centering\scriptsize\textbf{Koppeling A}\\GitHub Copilot Student}}}
+\put(43,107){\color{odkleur}\framebox(37,13){\parbox{33mm}{\centering\scriptsize\textbf{Koppeling B}\\Tweede codegenerator}}}
+\put(21,107){\line(0,-1){4}}
+\put(61,107){\line(0,-1){4}}
+\put(21,103){\line(1,0){40}}
+\put(41,103){\vector(0,-1){3}}
+\put(13,86){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Gemeenschappelijke overdracht}\\Projectbestanden, status en metadata\\Per uitvoering één koppeling}}}
+\put(41,86){\vector(0,-1){7}}
+\put(13,65){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Bouwen en starten}\\Vastgelegde omgeving\\en beginvoorwaarden}}}
+\put(41,65){\vector(0,-1){7}}
+\put(13,43){\color{hoofdvraagkleur}\framebox(56,15){\parbox{52mm}{\centering\scriptsize\textbf{Beoordelingscontroles}\\Gebruikersinterface, API en databank\\Testresultaten en bewijsmateriaal}}}
+\put(41,43){\vector(0,-1){7}}
+\put(13,22){\color{pdkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Analyse en classificatie}\\Tekortkoming / geen tekortkoming\\vastgesteld / niet-beoordeelbaar}}}
+\put(41,22){\vector(0,-1){7}}
+\put(13,1){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Opslag en deelbare matrix}\\Beoordeling, frequentie en bewijs\\Voorbeelden voor code-inspectie}}}
+\put(69,72){\line(1,0){9}}
+\put(78,72){\line(0,-1){43}}
+\put(78,29){\vector(-1,0){9}}
+\put(80,39){\rotatebox{90}{\scriptsize bouw-/startfout}}
+\end{picture}%
+}
+\caption{Eén benchmarkuitvoering via een gekozen generatorkoppeling. Foutstatussen blijven bewaard; geblokkeerde controles worden als niet-beoordeelbaar geregistreerd.}
+\label{fig:benchmarkflow}
+\end{figure}
+
+\subsection{Planning en op te leveren resultaten}
+\label{sec:methodologie-planning}
+
+De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per week. De meeste tijd gaat naar het onderbouwen van opdrachten en eisen, het aanpassen van de bestaande implementatie en het valideren van controles en uitbreidingen. De eerste aansturingsproef, tweede koppeling, documentatie en rapportage beginnen vroeg en lopen gedeeltelijk parallel. Schrijven en feedback verwerken lopen door tijdens alle fasen. Tabel~\ref{tab:onderzoeksplanning} verdeelt de activiteiten en resultaten over de beschikbare periode.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+  \small
+  \refstepcounter{table}\label{tab:onderzoeksplanning}
+  \textbf{Tabel~\thetable: Planning en resultaten (2027).}\par\smallskip
+  \begingroup
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}p{0.19\linewidth}p{0.40\linewidth}p{\dimexpr0.41\linewidth-12pt\relax}@{}}
+    \toprule
+    \textbf{Periode} & \textbf{Activiteiten} & \textbf{Resultaten} \\
+    \midrule
+    Februari & Bestaande code en bronnen onderzoeken; vijf opdrachten specificeren; beide koppelingen verkennen & Draft op 1 maart; vijf specificaties en haalbaarheidsproef \\
+    \addlinespace
+    Maart & Keten en koppelingen aanpassen; opdrachtcontroles en referentiegevallen uitwerken; handleiding en export ontwikkelen & Werkende onderdelen, gevalideerde controles en eerste wijzigingsproeven \\
+    \addlinespace
+    Eerste helft april & PoC met 20 uitvoeringen afronden; uitbreidingen en vijf opdrachten valideren; bediening en export toetsen & PoC-verslag; gevalideerde opdrachtset en uitvoeringsprotocol \\
+    \addlinespace
+    Tweede helft april & Copilot-benchmark uitvoeren: vijf opdrachten, elk 20 runs; opvolging en analyse & 100 uitvoeringen, bewijs en benchmarkmatrix \\
+    \addlinespace
+    Eind april -- 3 mei & Werking en beperkingen bespreken; conclusie en tekst afronden & Finale draft op 3 mei \\
+    \addlinespace
+    4--28 mei & Feedback verwerken; bronnen, bijlagen en docentenhandleiding controleren & Definitieve BP op 28 mei \\
+    \bottomrule
+  \end{tabular}
+  \endgroup
+\end{minipage}
+\par\medskip
+
+Het validatieverslag registreert verwachte en waargenomen uitkomsten, wijzigingen en beperkingen. De handleiding behandelt installatie, configuratie, uitvoering, uitbreiding, delen en de grenzen van automatische beoordeling. Opvolging en uitzonderingsonderzoek worden naast de geautomatiseerde uitvoering ingepland op basis van PoC-metingen. Overschrijding van tijd of middelen wordt gerapporteerd en met de promotor besproken; de aantallen worden niet stilzwijgend verminderd. Na indiening volgt voorbereiding van de verdediging tijdens EP2; de opleiding bepaalt de datum.
+
+% Nog te concretiseren tijdens uitwerking: tweede generator, exacte opdrachten en
+% controlepunten, HOGENT-bronnen, tijdslimieten, diagnostische stappen en bronnenlog.
+% Omvang vastgelegd: PoC 2 opdrachten x 2 generatoren x 5 runs = 20;
+% volledige Copilot-benchmark 5 opdrachten x 20 runs = 100, exclusief PoC.
+% Geen statistische representativiteitsclaim of reeds doorlopen validatie.
+
+%---------- Verwachte resultaten ----------------------------------------------
+\section{Verwacht resultaat, conclusie}%
+\label{sec:verwachte_resultaten}
+
+\subsection{Verwachte resultaten}
+
+Het verwachte resultaat is een technisch beproefde, herbruikbare benchmark die generatie, bouwen en starten, controles, analyse en rapportage verbindt. Twintig PoC-uitvoeringen met twee opdrachten en beide generatoren leveren validatiebewijs; honderd nieuwe Copilot-uitvoeringen over vijf opdrachten leveren de benchmarkmatrix.
+
+De matrix bundelt per opdracht en controle eisen, verwacht en waargenomen gedrag, beoordelingen en frequenties bij de beoordeelbare uitvoeringen. Zij toont waar afwijkingen zichtbaar worden en ontsluit code, bewijs en onderbouwde inspectieaanwijzingen. Ook uitkomsten zonder vastgestelde tekortkoming en niet-beoordeelbare uitkomsten blijven herkenbaar. Het aantal tekortkomingen volgt uit de uitvoeringen en wordt niet vooraf verwacht of vereist.
+
+Verder worden opdrachtdefinities, controles, referentiegevallen, generatorkoppelingen en een docentenhandleiding met configuratievoorbeelden en uitbreidingssjablonen opgeleverd. Het validatieverslag vergelijkt verwachte en waargenomen uitkomsten en vermeldt behaalde doelstellingen, aanpassingen en beperkingen. Eerste uitbreidingstoetsen en herhalingen blijven afzonderlijk zichtbaar, inclusief de benodigde inspanning voor nieuwe opdrachten of koppelingen.
+
+\subsection{Verwachte conclusie}
+
+Op basis van de besproken modulariteitsprincipes en specificatiegerichte beoordeling wordt verwacht dat generatie, controles en rapportage in een gemeenschappelijke keten kunnen worden verbonden, terwijl generatorafhankelijke en opdrachtspecifieke onderdelen afzonderlijk kunnen worden aangepast \autocite{parnas1972modules,barr2015oracle}. De PoC moet uitwijzen in hoeverre dit binnen de gekozen stack en beschikbare middelen realiseerbaar is.
+
+De conclusie betreft aangetoonde werking, vervangbaarheid en uitbreidbaarheid, onderbouwd met referentiegevallen, PoC, Copilot-uitvoeringen, wijzigingsproeven en de technische doorloop van handleiding en export. Vereiste wijzigingen aan gemeenschappelijke logica of onvolledige ketendoorloop begrenzen de conclusie en verduidelijken de voorwaarden voor hergebruik. De resultaten bieden geen algemene generatorrangschikking of garantie op volledige foutdetectie.
+
+\subsection{Beoogde meerwaarde voor de opleiding}
+
+Docenten moeten later eigen uitvoeringsreeksen kunnen starten en controleerbaar voorbeeldmateriaal delen. Studenten zien welke eis wordt geschonden, welk gedrag is waargenomen en waar code-inspectie kan beginnen. Handleiding en sjablonen ondersteunen andere opdrachten en generatoren. De technische validatie beschrijft werkende stappen en benodigde kennis; zelfstandig docentgebruik en leereffecten worden er niet uit afgeleid.
+
