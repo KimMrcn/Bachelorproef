@@ -84,7 +84,6 @@ De rapportage moet een matrix opleveren die per opdracht en controle de gecontro
 
 De technische doelstellingen zijn behaald wanneer de controles bekende correcte en defecte referentiegevallen juist beoordelen en uitkomsten met onvoldoende bewijsmateriaal als niet-beoordeelbaar classificeren. Beide generatorkoppelingen moeten de uitvoeringsketen ondersteunen; generatie-, bouw- en startfouten moeten herkenbaar worden afgehandeld. Opslag, frequentieberekeningen en bewijsverwijzingen moeten overeenkomen met vooraf bepaalde referentie-uitkomsten. Daarnaast moet technisch zijn aangetoond dat een nieuwe opdracht en een tweede generatorkoppeling kunnen worden toegevoegd zonder wijziging van de gemeenschappelijke benchmarklogica. De gedocumenteerde installatie-, uitvoerings-, uitbreidings- en exportprocedures moeten technisch uitvoerbaar zijn.
 
-%---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
@@ -107,14 +106,12 @@ Samen onderbouwen deze studies een beoordeling die verder gaat dan de aanwezighe
 
 \subsection{Bestaande benaderingen voor de beoordeling van volledige toepassingen}
 
-\textcite{marceca2026webapps} vergelijken Copilot, Cursor en Windsurf bij vijf webapplicaties, met drie generaties per applicatie en tool. De toepassingen gebruiken FastAPI en HTML, CSS en JavaScript, met taakafhankelijke persistentie. De beoordeling omvat frontendinteracties, API-gedrag en persistentie. Dit biedt een voorbeeld van controles die zowel afzonderlijke applicatielagen als hun samenwerking onderzoeken.
+\textcite{marceca2026webapps} vergelijken Copilot, Cursor en Windsurf bij het genereren van vijf webapplicaties. Elke applicatie wordt met iedere tool drie keer gegenereerd. De toepassingen gebruiken FastAPI voor de backend en HTML, CSS en JavaScript voor de gebruikersinterface; de gegevensopslag verschilt per opdracht. De auteurs beoordelen zowel interacties via de gebruikersinterface als het gedrag van de API en de gegevensopslag. Daarmee onderzoeken zij niet alleen afzonderlijke onderdelen, maar ook of gebruikershandelingen via de verschillende applicatielagen correct worden verwerkt.
 
-Bij tekortkomingen volgen maximaal tien rondes met gerichte herstelprompts. De initiële toepassing wordt afzonderlijk beoordeeld; audits met Lighthouse en SonarQube betreffen de uiteindelijk opgeleverde toepassing \autocite{marceca2026webapps}. De herhaalde generatie en beoordeling over applicatielagen zijn bruikbaar voor dit onderzoek, dat de toepassing na generatie zonder aanvullende herstelprompts beoordeelt. De meerdere tools bieden een evaluatievoorbeeld; een generatorrangschikking valt buiten de eigen afbakening.
+Wanneer de gegenereerde toepassing tekortkomingen vertoont, gebruiken de auteurs maximaal tien rondes met gerichte herstelprompts. Zij beoordelen de initiële versie afzonderlijk van het resultaat na herstel. De audits met Lighthouse en SonarQube worden uitgevoerd op de uiteindelijk opgeleverde toepassing \autocite{marceca2026webapps}. Dit onderscheid is relevant voor de interpretatie van de resultaten: de kwaliteit na herstel kan niet zonder meer worden toegeschreven aan de initiële generatie. Voor dit onderzoek zijn vooral de herhaalde generatie en de beoordeling van de initiële toepassingen bruikbaar, omdat aanvullende herstelprompts buiten de afbakening vallen.
 
-BackendForge biedt specificatiegerichte backendcontroles; Marceca et al. betrekken ook gebruikersinterface en persistentie. Deze bouwstenen onderbouwen de controles. De herbruikbare keten en opleidingsgerichte toepassing vragen eigen ontwerpkeuzes.
+BackendForge laat zien hoe backenddiensten aan de hand van opgegeven vereisten kunnen worden gecontroleerd \autocite{guo2026backendforge}. \textcite{marceca2026webapps} laten zien hoe ook de gebruikersinterface en gegevensopslag bij de beoordeling kunnen worden betrokken. Voor de eigen benchmark betekent dit dat controles op afzonderlijke onderdelen moeten worden aangevuld met controles op hun samenwerking, bijvoorbeeld door na een gebruikershandeling zowel de getoonde uitkomst als de opgeslagen gegevens te controleren. Welke handelingen en uitkomsten daarbij worden onderzocht, hangt af van de vereisten van de geselecteerde opdrachten.
 
-% Marceca: controleer de afzonderlijke initiële foutaantallen in het replicatiemateriaal.
-% Geen uitspraak over het ontbreken van individuele controlegegevens of uitbreidingsmogelijkheden.
 
 \subsection{Contextgerichte opdrachten en toetsbare kwaliteitseisen}
 
