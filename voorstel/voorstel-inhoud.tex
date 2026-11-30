@@ -115,34 +115,16 @@ Voor de afleiding van toetsbare kwaliteitseisen (PD4) bepalen de opdrachtvereist
 
 \subsection{Herbruikbaarheid en geautomatiseerde uitvoering}
 
-\textcite{parnas1972modules} beschrijft hoe keuzes die later kunnen veranderen binnen afzonderlijke modules worden gehouden. Voor de benchmark betreft dit generatoraansturing en opdrachtspecifieke controles: wijzigingen daarin mogen geen aanpassing van de gemeenschappelijke logica voor bouwen, beoordelen en rapporteren vereisen.
+\textcite{parnas1972modules} beschrijft het principe van informatieverberging: ontwerpbeslissingen die kunnen veranderen, worden achter modulegrenzen afgeschermd. Voor de benchmark motiveert dit een scheiding tussen generatoraansturing, opdrachtspecifieke controles en de gemeenschappelijke logica voor bouwen, beoordelen en rapporteren. Het ontwerpdoel is dat nieuwe opdrachten of generatorkoppelingen kunnen worden toegevoegd zonder die gemeenschappelijke logica te wijzigen.
 
-Bestaande evaluatieframeworks illustreren deze scheiding. De BigCode Evaluation Harness kan zowel nieuwe code genereren en beoordelen als opgeslagen code opnieuw beoordelen \autocite{bigcode2026harness}. Hierdoor kunnen aangepaste controles op dezelfde code worden onderzocht. Inspect, een framework voor evaluatie van taalmodellen, onderscheidt de taakgegevens, uitvoeringsprocedure en beoordelingsfunctie en gebruikt afzonderlijke koppelingen voor modelaanbieders \autocite{inspect2026tasks,inspect2026providers}. Configuratiebestanden ondersteunen de keuze van taken en uitvoeringsinstellingen. Deze voorbeelden onderbouwen afzonderlijke opdrachtdefinities en generatorkoppelingen. Hun toepasbaarheid op volledige projectbestanden en de gekozen codegeneratoren moet echter in de PoC worden aangetoond.
+Bestaande evaluatieframeworks zijn software waarmee opdrachten door AI-systemen kunnen worden uitgevoerd en de resultaten kunnen worden beoordeeld. Voor het benchmarkontwerp (OD1) is van belang dat generatie en beoordeling afzonderlijk kunnen worden aangepast. De BigCode Evaluation Harness kan opgeslagen code opnieuw beoordelen zonder nieuwe code te genereren \autocite{bigcode2026harness}. Daardoor kunnen gewijzigde controles op dezelfde gegenereerde code worden uitgevoerd: verschillen in beoordelingen komen dan niet voort uit een nieuwe generatie. Inspect maakt daarnaast onderscheid tussen de opdrachtgegevens, de procedure die de opdracht uitvoert en de functie die het resultaat beoordeelt \autocite{inspect2026tasks,inspect2026providers}. Inspect kan via de \emph{Agent Bridge} ook bestaande codeagents, zoals Claude Code en Codex CLI, binnen een evaluatie uitvoeren. Daarbij worden hun aanvragen aan een taalmodel via de modelkoppeling van Inspect verwerkt \autocite{inspect2026agentbridge}. Daarom moet worden onderzocht of deze werkwijze aansluit bij de gekozen codegeneratoren en hun instellingen. Voor deze benchmark biedt dat een ontwerpvoorbeeld waarbij een andere generator dezelfde opdracht kan uitwerken, terwijl de kwaliteitseisen en beoordelingscontroles behouden blijven.
 
-Voor de coördinatie van uitvoeringsstappen biedt GitHub Actions een voorbeeld: taken kunnen afhankelijk zijn van geslaagde voorgangers, terwijl andere taken ook na een mislukking worden uitgevoerd \autocite{github2026workflowjobs}. Dit is relevant wanneer controles een gebouwde en gestarte toepassing vereisen, maar registratie en rapportage ook bij bouw- of startfouten moeten doorgaan. Daarnaast beschrijven \textcite{souppaya2017containers} hoe containers bestandstoegang, processen en systeemmiddelen kunnen afschermen. Door de gedeelde besturingssysteemkern garanderen zij geen volledige veiligheid. Beperkte toegang en een afgebakende begintoestand ondersteunen zowel de afscherming van gegenereerde code als het tegengaan van beïnvloeding tussen uitvoeringen.
+Harbor verbindt een opdracht met een uitvoeringsomgeving en controles op het door de agent opgeleverde resultaat \autocite{harbor2026concepts}. Voor een nog niet ondersteunde codegenerator kan een eigen koppeling worden geschreven die vastlegt hoe de generator wordt gestart en de opdracht ontvangt. Harbor beschrijft hiervoor ook hoe een generator in de uitvoeringsomgeving kan worden geïnstalleerd \autocite{harbor2026customagents}. Die omgeving kan meerdere samenwerkende onderdelen bevatten, zoals een backend en een databank \autocite{harbor2026multicontainer}. Harbor biedt daarmee een uitvoeringsomgeving waarin bijvoorbeeld een reservatietoepassing kan worden gestart en gecontroleerd. De maker van de benchmarkopdracht moet zelf vastleggen welke testgegevens worden gebruikt, welke handelingen de controles uitvoeren en welke uitkomsten worden verwacht \autocite{harbor2026tasks}. Voor dit onderzoek wordt nagegaan welke voorzieningen van de besproken evaluatieframeworks kunnen worden hergebruikt en welke aanpassingen nodig zijn voor de opleidingsgerichte full-stackopdrachten, beoordelingscontroles en matrixrapportage.
 
-% Nog te verwerken: Harbor en Inspect als ontwerpvoorbeelden.
-% Beide frameworks ondersteunen al hergebruik en uitbreiding. Zij bewijzen
-% daarom niet de noodzaak van een nieuw instrument, maar bieden mogelijke
-% bouwstenen voor de uitvoering van dit onderzoek.
-%
-% Harbor ondersteunt eigen opdrachten met instructies, uitvoeringsomgeving
-% en controles, nieuwe agentkoppelingen en meerdere diensten via Docker Compose.
-% https://docs.harborframework.com/tutorials/create-a-task
-% https://docs.harborframework.com/agents/custom-agents
-% https://docs.harborframework.com/tasks/multi-container
-%
-% Inspect ondersteunt eigen taken en beoordelingsfuncties, vervangbare
-% uitvoeringsprocedures, modelkoppelingen en integratie van externe agents.
-% https://inspect.aisi.org.uk/tasks.html
-% https://inspect.aisi.org.uk/custom-scorers.html
-% https://inspect.aisi.org.uk/extensions-model-api.html
-% https://inspect.aisi.org.uk/agent-bridge.html
-%
-% Onderzoeken welke onderdelen kunnen worden hergebruikt en welke
-% aanpassingen nodig zijn voor de opleidingsgerichte full-stackopdrachten,
-% controles en rapportage. De mogelijkheden zijn op basis van documentatie
-% bekeken; de technische toepasbaarheid is nog niet beproefd.
+GitHub Actions laat toe vast te leggen welke uitvoeringstaken eerst moeten slagen voordat een volgende taak wordt uitgevoerd. Ook kunnen taken worden ingesteld die na een fout toch doorgaan \autocite{github2026workflowjobs}. Voor de benchmark betekent dit bijvoorbeeld dat gedragscontroles pas worden uitgevoerd wanneer de toepassing succesvol is gebouwd en gestart. Mislukt het bouwen, dan moet de benchmark die fout wel bewaren en in de rapportage opnemen. Dit voorbeeld onderbouwt een uitvoeringsketen waarin een mislukte stap de beoordeling kan verhinderen, zonder dat het resultaat van de uitvoering verloren gaat.
+
+\textcite{souppaya2017containers} beschrijven hoe containers de toegang van een toepassing tot bestanden, processen en systeemmiddelen kunnen beperken. Dit is relevant omdat gegenereerde code onbedoeld bestanden kan wijzigen of verwijderen, vertrouwelijke gegevens kan uitlezen of zoveel geheugen kan gebruiken dat andere programma's vastlopen. Een container vormt een afgebakende omgeving waarin die toegang kan worden beperkt. Containers delen echter de kern van het besturingssysteem en bieden daardoor geen volledige beveiligingsgarantie. Voor de benchmark motiveert dit het gebruik van beperkte toegangsrechten en een opnieuw ingerichte uitvoeringsomgeving, zowel om de risico's van het uitvoeren van gegenereerde code te beperken als om beïnvloeding tussen opeenvolgende uitvoeringen tegen te gaan.
+
 \subsection{Betrouwbaarheid van controles en technische validatie}
 
 \textcite{barr2015oracle} beschrijven het testorakelprobleem: bepalen of waargenomen gedrag overeenkomt met verwacht gedrag. Voor de benchmark moeten opdracht- en kwaliteitseisen daarom het beoordelingscriterium vormen, zonder onnodig één interne codeopbouw te vereisen. Verschillende implementaties kunnen immers aan dezelfde eis voldoen.
