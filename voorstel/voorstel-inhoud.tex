@@ -251,75 +251,153 @@ De resultaten worden geïnterpreteerd binnen de onderzochte opdrachten, generato
 \subsection{Visualisatie van de onderzoeksaanpak}
 \label{sec:methodologie-visualisatie}
 
-De onderzoeksaanpak wordt op twee niveaus weergegeven. Figuur~\ref{fig:onderzoeksproces} toont de ontwikkeling en validatie van het instrument, met terugkoppeling naar het ontwerp. Figuur~\ref{fig:benchmarkflow} toont één geautomatiseerde uitvoering. Het afzonderlijke onderzoek van niet-beoordeelbare uitkomsten volgt op de automatische registratie en is beschreven in de voorgaande paragraaf.
+Figuur~\ref{fig:onderzoeksproces} toont de onderzoeksfasen en de terugkoppeling van technische validatie naar het ontwerp. Figuur~\ref{fig:benchmarkflow} toont één geautomatiseerde uitvoering en de verwerking van meerdere opgeslagen uitvoeringen tot een matrix. Het afzonderlijke onderzoek van niet-beoordeelbare uitkomsten volgt na de automatische registratie, zoals beschreven in de voorgaande subsectie.
 
-% De schema's gebruiken uitsluitend picture, xcolor en graphicx uit de documentclass.
-% Daardoor zijn geen nieuwe packages of externe afbeeldingsbestanden nodig.
 \begin{figure}[htbp]
-\centering
-\resizebox{\linewidth}{!}{%
-\setlength{\unitlength}{1mm}%
-\begin{picture}(88,129)
-\put(1,113){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{1. Literatuur en opleidingsdocumenten}\\Risico's, kwaliteitseisen en ontwerpkeuzes\\PD1--PD4; onderbouwing OD1--OD5}}}
-\put(30,113){\vector(0,-1){6}}
-\put(1,92){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{2. Ontwerp en ontwikkeling}\\Bediening, opdrachten en koppelingen\\Controles en keten; OD1--OD2}}}
-\put(30,92){\vector(0,-1){6}}
-\put(1,71){\color{hoofdvraagkleur}\framebox(58,15){\parbox{54mm}{\centering\scriptsize\textbf{3. PoC en technische validatie}\\2 opdrachten x 2 generatoren x 5 uitvoeringen\\Uitbreidingen en bediening; OD5}}}
-\put(30,71){\vector(0,-1){6}}
-\put(1,54){\color{pdkleur}\framebox(58,11){\parbox{54mm}{\centering\scriptsize\textbf{Keten gereed voor uitvoeringen?}}}}
-\put(30,54){\vector(0,-1){9}}
-\put(32,48){\scriptsize ja}
-\put(1,29){\color{hoofdvraagkleur}\framebox(58,16){\parbox{54mm}{\centering\scriptsize\textbf{4. Herhaalde uitvoeringen}\\Vijf opdrachten, Copilot: elk 20 uitvoeringen\\Automatische analyse en opslag; OD1--OD3}}}
-\put(30,29){\vector(0,-1){6}}
-\put(1,5){\color{hoofdvraagkleur}\framebox(58,18){\parbox{54mm}{\centering\scriptsize\textbf{5. Matrix en onderzoeksbevindingen}\\Deelbare matrix met voorbeelden; OD4\\Werking en grenzen van het instrument; OD5}}}
-\put(59,59){\line(1,0){13}}
-\put(61,61){\scriptsize nee}
-\put(72,59){\vector(0,1){12}}
-\put(63,71){\color{odkleur}\framebox(18,15){\parbox{16mm}{\centering\scriptsize Bijstellen\\of begrenzen;\\eerste toets\\bewaren}}}
-\put(72,86){\line(0,1){14}}
-\put(72,100){\vector(-1,0){13}}
-\put(81,78){\line(1,0){5}}
-\put(86,78){\line(0,-1){64}}
-\put(86,14){\vector(-1,0){27}}
-\put(63,27){\scriptsize Beperkingen}
-\put(63,23){\scriptsize rapporteren}
-\end{picture}%
-}
-\caption{Onderzoeksproces voor de ontwikkeling en technische validatie van de benchmark.}
-\label{fig:onderzoeksproces}
+	\centering
+	\resizebox{\linewidth}{!}{%
+		\setlength{\unitlength}{1mm}%
+		\begin{picture}(88,142)
+			
+			\put(1,125){\color{hoofdvraagkleur}\framebox(58,15){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{1. Literatuur en opleidingsdocumenten}\\
+						Risico's, kwaliteitseisen en ontwerpkeuzes\\
+						PD1--PD4; onderbouwing OD1--OD5}}}
+			\put(30,125){\vector(0,-1){6}}
+			
+			\put(1,104){\color{hoofdvraagkleur}\framebox(58,15){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{2. Ontwerp en ontwikkeling}\\
+						Uitvoering, controles, analyse en rapportage\\
+						OD1--OD4}}}
+			\put(30,104){\vector(0,-1){6}}
+			
+			\put(1,83){\color{hoofdvraagkleur}\framebox(58,15){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{3. PoC en technische validatie}\\
+						Werking, hergebruik en uitbreiding\\
+						Gedocumenteerde procedures; OD5}}}
+			\put(30,83){\vector(0,-1){6}}
+			
+			\put(1,61){\color{pdkleur}\framebox(58,16){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{Geldige beoordelingen mogelijk}\\
+						\textbf{binnen de vastgelegde afbakening?}}}}
+			
+			\put(30,61){\vector(0,-1){10}}
+			\put(32,55){\scriptsize ja}
+			
+			\put(1,35){\color{hoofdvraagkleur}\framebox(58,16){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{4. Definitieve uitvoeringsreeksen}\\
+						Generatie en beoordeling met Copilot Student\\
+						Analyse en opslag; OD3}}}
+			\put(30,35){\vector(0,-1){9}}
+			
+			\put(1,5){\color{hoofdvraagkleur}\framebox(58,21){%
+					\parbox{54mm}{\centering\scriptsize
+						\textbf{5. Resultaten en conclusie}\\
+						Beoordelingen van de toepassingen\\
+						in een matrix; OD3--OD4\\
+						Werking en beperkingen van\\
+						de benchmark; OD5}}}
+			
+			% Negatieve uitkomst: bijstellen en opnieuw valideren.
+			\put(59,69){\line(1,0){13}}
+			\put(61,71){\scriptsize nee}
+			\put(72,69){\vector(0,1){14}}
+			
+			\put(63,83){\color{odkleur}\framebox(22,15){%
+					\parbox{20mm}{\centering\scriptsize
+						Bijstellen en\\
+						opnieuw toetsen}}}
+			\put(74,98){\line(0,1){14}}
+			\put(74,112){\vector(-1,0){15}}
+			
+			% Geen uitvoeringsreeks wanneer geldige beoordelingen
+			% niet haalbaar blijken; beperkingen wel rapporteren.
+			\put(74,83){\vector(0,-1){35}}
+			\put(63,32){\color{odkleur}\framebox(22,16){%
+					\parbox{20mm}{\centering\scriptsize
+						Indien niet\\
+						haalbaar:\\
+						geen definitieve\\
+						uitvoeringsreeks}}}
+			\put(74,32){\line(0,-1){16}}
+			\put(74,16){\vector(-1,0){15}}
+			
+		\end{picture}%
+	}
+	\caption{Onderzoeksproces. Definitieve uitvoeringen starten alleen wanneer geldige beoordelingen mogelijk zijn. Niet-behaalde ontwerpdoelstellingen en eventuele begrenzingen worden afzonderlijk gerapporteerd.}
+	\label{fig:onderzoeksproces}
 \end{figure}
 
 \begin{figure}[htbp]
-\centering
-\resizebox{\linewidth}{!}{%
-\setlength{\unitlength}{1mm}%
-\begin{picture}(84,144)
-\put(2,128){\color{hoofdvraagkleur}\framebox(78,14){\parbox{74mm}{\centering\scriptsize\textbf{Docent kiest opdracht en generator}\\Nieuwe sessie en lege werkmap per generatie}}}
-\put(21,128){\vector(0,-1){8}}
-\put(61,128){\vector(0,-1){8}}
-\put(2,107){\color{odkleur}\framebox(37,13){\parbox{33mm}{\centering\scriptsize\textbf{Koppeling A}\\GitHub Copilot Student}}}
-\put(43,107){\color{odkleur}\framebox(37,13){\parbox{33mm}{\centering\scriptsize\textbf{Koppeling B}\\Tweede codegenerator}}}
-\put(21,107){\line(0,-1){4}}
-\put(61,107){\line(0,-1){4}}
-\put(21,103){\line(1,0){40}}
-\put(41,103){\vector(0,-1){3}}
-\put(13,86){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Gemeenschappelijke overdracht}\\Projectbestanden, status en metadata\\Per uitvoering één koppeling}}}
-\put(41,86){\vector(0,-1){7}}
-\put(13,65){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Bouwen en starten}\\Vastgelegde omgeving\\en beginvoorwaarden}}}
-\put(41,65){\vector(0,-1){7}}
-\put(13,43){\color{hoofdvraagkleur}\framebox(56,15){\parbox{52mm}{\centering\scriptsize\textbf{Beoordelingscontroles}\\Gebruikersinterface, API en databank\\Testresultaten en bewijsmateriaal}}}
-\put(41,43){\vector(0,-1){7}}
-\put(13,22){\color{pdkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Analyse en classificatie}\\Tekortkoming / geen tekortkoming\\vastgesteld / niet-beoordeelbaar}}}
-\put(41,22){\vector(0,-1){7}}
-\put(13,1){\color{hoofdvraagkleur}\framebox(56,14){\parbox{52mm}{\centering\scriptsize\textbf{Opslag en deelbare matrix}\\Beoordeling, frequentie en bewijs\\Voorbeelden voor code-inspectie}}}
-\put(69,72){\line(1,0){9}}
-\put(78,72){\line(0,-1){43}}
-\put(78,29){\vector(-1,0){9}}
-\put(80,39){\rotatebox{90}{\scriptsize bouw-/startfout}}
-\end{picture}%
-}
-\caption{Eén benchmarkuitvoering via een gekozen generatorkoppeling. Foutstatussen blijven bewaard; geblokkeerde controles worden als niet-beoordeelbaar geregistreerd.}
-\label{fig:benchmarkflow}
+	\centering
+	\resizebox{\linewidth}{!}{%
+		\setlength{\unitlength}{1mm}%
+		\begin{picture}(88,164)
+			
+			\put(4,148){\color{hoofdvraagkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Selectie via configuratie}\\
+						Opdracht, ondersteunde generator en instellingen}}}
+			\put(36,148){\vector(0,-1){7}}
+			
+			\put(4,127){\color{odkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Generatie via de gekozen koppeling}\\
+						Copilot Student \textbf{of} een andere generator\\
+						Projectbestanden, status en uitvoeringsgegevens}}}
+			\put(36,127){\vector(0,-1){7}}
+			
+			\put(4,106){\color{hoofdvraagkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Bouwen en starten}\\
+						Afgebakende omgeving en vaste beginvoorwaarden}}}
+			\put(36,106){\vector(0,-1){7}}
+			
+			\put(4,85){\color{hoofdvraagkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Beoordelingscontroles}\\
+						Gebruikersinterface, API en databank\\
+						Waargenomen uitkomsten en bewijsmateriaal}}}
+			\put(36,85){\vector(0,-1){7}}
+			
+			\put(4,64){\color{pdkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Analyse en classificatie}\\
+						Geslaagd, mislukt of niet-beoordeelbaar\\
+						Reden en onderbouwing}}}
+			\put(36,64){\vector(0,-1){7}}
+			
+			\put(4,43){\color{hoofdvraagkleur}\framebox(64,14){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Opslag per uitvoering}\\
+						Beoordelingen, code, bewijs en versies}}}
+			\put(36,43){\vector(0,-1){14}}
+			\put(39,34){\scriptsize meerdere uitvoeringen}
+			
+			\put(4,5){\color{hoofdvraagkleur}\framebox(64,24){%
+					\parbox{60mm}{\centering\scriptsize
+						\textbf{Matrixrapportage}\\
+						Beoordelingen en frequenties per opdracht en controle\\
+						Verwijzingen naar code en bewijsmateriaal\\
+						Onderbouwde aanwijzingen voor code-inspectie}}}
+			
+			% Generatie-, bouw- en startfouten gaan naar de analyse.
+			\put(68,134){\line(1,0){9}}
+			\put(68,113){\line(1,0){9}}
+			\put(77,134){\line(0,-1){63}}
+			\put(77,71){\vector(-1,0){9}}
+			\put(81,81){\rotatebox{90}{%
+					\scriptsize generatie-, bouw- of startfout}}
+			
+		\end{picture}%
+	}
+	\caption{Eén geautomatiseerde uitvoering via een gekozen generatorkoppeling en verwerking van meerdere opgeslagen uitvoeringen tot een matrix. Foutstatussen blijven bewaard; geblokkeerde controles zijn niet-beoordeelbaar.}
+	\label{fig:benchmarkflow}
 \end{figure}
 
 \subsection{Planning en op te leveren resultaten}
