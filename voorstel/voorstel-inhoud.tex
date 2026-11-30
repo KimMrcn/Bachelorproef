@@ -403,68 +403,76 @@ Figuur~\ref{fig:onderzoeksproces} toont de onderzoeksfasen en de terugkoppeling 
 \subsection{Planning en op te leveren resultaten}
 \label{sec:methodologie-planning}
 
-De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per week. De meeste tijd gaat naar het onderbouwen van opdrachten en eisen, het aanpassen van de bestaande implementatie en het valideren van controles en uitbreidingen. De eerste aansturingsproef, tweede koppeling, documentatie en rapportage beginnen vroeg en lopen gedeeltelijk parallel. Schrijven en feedback verwerken lopen door tijdens alle fasen. Tabel~\ref{tab:onderzoeksplanning} verdeelt de activiteiten en resultaten over de beschikbare periode.
+De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per week. De meeste tijd wordt voorzien voor opdracht- en eisenanalyse, ontwikkeling van de benchmark en validatie van de beoordelingscontroles. De haalbaarheid van de generatoraansturing wordt vroeg onderzocht. Ontwikkeling, validatie, documentatie en rapportage verlopen gedeeltelijk parallel. Schrijven en feedback verwerken lopen door tijdens alle fasen. Tabel~\ref{tab:onderzoeksplanning} geeft de geplande activiteiten en resultaten weer.
 
 \par\medskip
 \noindent\begin{minipage}{\linewidth}
-  \small
-  \refstepcounter{table}\label{tab:onderzoeksplanning}
-  \textbf{Tabel~\thetable: Planning en resultaten (2027).}\par\smallskip
-  \begingroup
-  \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{1.1}
-  \begin{tabular}{@{}p{0.19\linewidth}p{0.40\linewidth}p{\dimexpr0.41\linewidth-12pt\relax}@{}}
-    \toprule
-    \textbf{Periode} & \textbf{Activiteiten} & \textbf{Resultaten} \\
-    \midrule
-    Februari & Bestaande code en bronnen onderzoeken; vijf opdrachten specificeren; beide koppelingen verkennen & Draft op 1 maart; vijf specificaties en haalbaarheidsproef \\
-    \addlinespace
-    Maart & Keten en koppelingen aanpassen; opdrachtcontroles en referentiegevallen uitwerken; handleiding en export ontwikkelen & Werkende onderdelen, gevalideerde controles en eerste wijzigingsproeven \\
-    \addlinespace
-    Eerste helft april & PoC met 20 uitvoeringen afronden; uitbreidingen en vijf opdrachten valideren; bediening en export toetsen & PoC-verslag; gevalideerde opdrachtset en uitvoeringsprotocol \\
-    \addlinespace
-    Tweede helft april & Copilot-benchmark uitvoeren: vijf opdrachten, elk 20 uitvoeringen; opvolging en analyse & 100 uitvoeringen, bewijs en benchmarkmatrix \\
-    \addlinespace
-    Eind april -- 3 mei & Werking en beperkingen bespreken; conclusie en tekst afronden & Finale draft op 3 mei \\
-    \addlinespace
-    4--28 mei & Feedback verwerken; bronnen, bijlagen en docentenhandleiding controleren & Definitieve BP op 28 mei \\
-    \bottomrule
-  \end{tabular}
-  \endgroup
+	\small
+	\refstepcounter{table}\label{tab:onderzoeksplanning}
+	\textbf{Tabel~\thetable: Planning en resultaten (2027).}
+	\par\smallskip
+	\begingroup
+	\setlength{\tabcolsep}{3pt}
+	\renewcommand{\arraystretch}{1.1}
+	\begin{tabular}{@{}p{0.19\linewidth}p{0.40\linewidth}p{\dimexpr0.41\linewidth-12pt\relax}@{}}
+		\toprule
+		\textbf{Periode} & \textbf{Activiteiten} & \textbf{Resultaten} \\
+		\midrule
+		Februari &
+		Generatoraansturing beproeven; bestaande code en bronnen onderzoeken; opdrachten en eisen specificeren &
+		Haalbaarheidsbevindingen, opdrachtspecificaties en eerste draft op 1 maart \\
+		\addlinespace
+		Maart &
+		Benchmark ontwikkelen; tweede generator aansluiten; controles en referentiegevallen ontwikkelen en beproeven; documentatie en export uitwerken &
+		Benchmarkonderdelen en eerste validatieresultaten \\
+		\addlinespace
+		Eerste helft april &
+		PoC afronden; keten, opdrachten, uitbreidingen en gedocumenteerde procedures toetsen; zo nodig bijstellen &
+		Validatieverslag en besluit over gereedheid voor definitieve uitvoeringen \\
+		\addlinespace
+		Tweede helft april &
+		Definitieve Copilot-uitvoeringsreeksen uitvoeren, opvolgen en analyseren &
+		Beoordelingsgegevens, bewijsmateriaal en matrix \\
+		\addlinespace
+		Eind april -- 3 mei &
+		Bevindingen en beperkingen bespreken; conclusie en tekst afronden &
+		Finale draft op 3 mei \\
+		\addlinespace
+		4--28 mei &
+		Feedback verwerken; eindredactie, documentatie, bronnen en bijlagen controleren &
+		Definitieve bachelorproef op 28 mei \\
+		\bottomrule
+	\end{tabular}
+	\endgroup
 \end{minipage}
 \par\medskip
 
-Bij vertraging krijgen de betrouwbare werking van de benchmarkketen en de technische validatie voorrang op aanvullende functionaliteit en afwerking. De tijdens de PoC gemeten doorlooptijd, dienstlimieten en benodigde opvolging worden gebruikt om de honderd geplande Copilot-uitvoeringen in te plannen. Indien die uitvoering in het gedrang komt, wordt de planning met de promotor bijgestuurd. Eventuele afwijkingen van de geplande onderzoeksomvang worden gemotiveerd en met hun gevolgen voor de resultaten gerapporteerd.
+Bij vertraging krijgen betrouwbare beoordelingen en technische validatie voorrang op aanvullende functionaliteit en afwerking. PoC-metingen van doorlooptijd, dienstlimieten, kosten en benodigde opvolging onderbouwen de planning van de definitieve uitvoeringsreeksen. Noodzakelijke bijstellingen worden vóór die reeksen met de promotor besproken en gemotiveerd vastgelegd, inclusief de gevolgen voor de beantwoording van de onderzoeksvragen.
 
-Het validatieverslag registreert verwachte en waargenomen uitkomsten, wijzigingen en beperkingen. De handleiding behandelt installatie, configuratie, uitvoering, uitbreiding, delen en de grenzen van automatische beoordeling. Opvolging en uitzonderingsonderzoek worden naast de geautomatiseerde uitvoering ingepland op basis van PoC-metingen; de aantallen worden niet stilzwijgend verminderd. Na indiening volgt voorbereiding van de verdediging tijdens EP2; de opleiding bepaalt de datum.
-
-% Nog te concretiseren tijdens uitwerking: tweede generator, exacte opdrachten en
-% controlepunten, HOGENT-bronnen, tijdslimieten, diagnostische stappen en bronnenlog.
-% Omvang vastgelegd: PoC 2 opdrachten x 2 generatoren x 5 uitvoeringen = 20;
-% volledige Copilot-benchmark 5 opdrachten x 20 runs = 100, exclusief PoC.
-% Geen statistische representativiteitsclaim of reeds doorlopen validatie.
+Na indiening volgt de voorbereiding van de verdediging tijdens EP2.
 
 %---------- Verwachte resultaten ----------------------------------------------
-\section{Verwacht resultaat, conclusie}%
+\section{Verwachte resultaten en conclusie}
 \label{sec:verwachte_resultaten}
 
 \subsection{Verwachte resultaten}
 
-Het verwachte resultaat is een technisch beproefde, herbruikbare benchmark die generatie, bouwen en starten, controles, analyse en rapportage verbindt. Twintig PoC-uitvoeringen met twee opdrachten en beide generatoren leveren validatiebewijs; honderd nieuwe Copilot-uitvoeringen over vijf opdrachten leveren de benchmarkmatrix.
+Het verwachte resultaat is een technisch beproefde, herbruikbare en uitbreidbare benchmark die de codegeneratie, het bouwen en starten van toepassingen, de beoordelingscontroles, de analyse en de matrixrapportage automatiseert. Het validatieverslag moet aantonen welke ontwerpdoelstellingen worden behaald, welke aanpassingen nodig waren en welke beperkingen blijven bestaan.
 
-De matrix bundelt per opdracht en controle eisen, verwacht en waargenomen gedrag, beoordelingen en frequenties bij de beoordeelbare uitvoeringen. Zij toont waar afwijkingen zichtbaar worden en ontsluit code, bewijs en onderbouwde inspectieaanwijzingen. Ook uitkomsten zonder vastgestelde tekortkoming en niet-beoordeelbare uitkomsten blijven herkenbaar. Het aantal tekortkomingen volgt uit de uitvoeringen en wordt niet vooraf vastgelegd of als succescriterium gebruikt.
+De uitvoeringsreeksen met Copilot Student leveren de gegevens voor een matrix die per opdracht en controlepunt de onderzochte eis, het verwachte en waargenomen gedrag, de beoordeling en de frequentie van vastgestelde tekortkomingen weergeeft. Frequenties betreffen de beoordeelbare uitvoeringen; ook geslaagde en niet-beoordeelbare uitkomsten blijven zichtbaar. De matrix bevat koppelingen naar code, bewijsmateriaal en onderbouwde aanwijzingen voor code-inspectie. Het aantal tekortkomingen wordt niet vooraf vastgelegd of als succescriterium gebruikt.
 
-Verder worden opdrachtdefinities, controles, referentiegevallen, generatorkoppelingen en een docentenhandleiding met configuratievoorbeelden en uitbreidingssjablonen opgeleverd. Het validatieverslag vergelijkt verwachte en waargenomen uitkomsten en vermeldt behaalde doelstellingen, aanpassingen en beperkingen. Eerste uitbreidingstoetsen en herhalingen blijven afzonderlijk zichtbaar, inclusief de benodigde inspanning voor nieuwe opdrachten of koppelingen.
-
-\subsection{Verwachte conclusie}
-
-Op basis van de besproken modulariteitsprincipes en specificatiegerichte beoordeling wordt verwacht dat generatie, controles en rapportage in een gemeenschappelijke keten kunnen worden verbonden, terwijl generatorafhankelijke en opdrachtspecifieke onderdelen afzonderlijk kunnen worden aangepast \autocite{parnas1972modules,barr2015oracle}. De PoC moet uitwijzen in hoeverre dit binnen de gekozen stack en beschikbare middelen realiseerbaar is.
-
-De conclusie betreft aangetoonde werking, vervangbaarheid en uitbreidbaarheid, onderbouwd met referentiegevallen, PoC, Copilot-uitvoeringen, wijzigingsproeven en de technische doorloop van handleiding en export. Vereiste wijzigingen aan gemeenschappelijke logica of onvolledige ketendoorloop begrenzen de conclusie en verduidelijken de voorwaarden voor hergebruik. De resultaten bieden geen algemene generatorrangschikking of garantie op volledige foutdetectie.
+Daarnaast worden opdrachtdefinities, beoordelingscontroles, referentiegevallen, generatorkoppelingen en een docentenhandleiding met configuratievoorbeelden en uitbreidingssjablonen opgeleverd.
 
 \subsection{Beoogde meerwaarde voor de opleiding}
 
-Docenten kunnen eigen uitvoeringsreeksen starten en de bijbehorende matrices, code en bewijsmaterialen met studenten bespreken of delen. Studenten krijgen daarmee concrete voorbeelden van terugkerende tekortkomingen in opdrachten en technologieën waarmee zij vertrouwd zijn. Aan de hand daarvan kunnen zij onderzoeken welke kwaliteitsrisico’s AI-gegenereerde code bevat, hoe die zich uiten en welke codeonderdelen zij kritisch moeten nakijken.
+De benchmark is bedoeld om docenten analysemateriaal te laten samenstellen dat zij met studenten kunnen bespreken of delen. Herkenbare opleidingsopdrachten en technologieën waarmee studenten vertrouwd zijn, vormen de context om te onderzoeken welke eisen gegenereerde toepassingen halen, welke tekortkomingen worden vastgesteld en waarop de beoordelingen berusten. De inspectieaanwijzingen bieden aanknopingspunten voor verder onderzoek van de code.
 
-Het onderzoek valideert de technische werking van de benchmark. Of docenten die zelfstandig kunnen gebruiken en of studenten daardoor kwaliteitsrisico’s beter leren herkennen, wordt niet onderzocht.
+Het zelfstandig gebruik en het gebruiksgemak voor docenten, de begrijpelijkheid van het analysemateriaal voor studenten en eventuele leereffecten worden niet empirisch onderzocht.
+
+\subsection{Verwachte conclusie}
+
+Op basis van modulariteitsprincipes wordt verwacht dat generatoraansturing en opdrachtspecifieke controles afzonderlijk kunnen worden aangepast, terwijl de gemeenschappelijke benchmarklogica behouden blijft \autocite{parnas1972modules}. Vooraf vastgelegde eisen bieden daarnaast een uitgangspunt om waargenomen gedrag te beoordelen \autocite{barr2015oracle}. Verwacht wordt dat deze uitgangspunten binnen de gekozen technologiestack een herbruikbare, geautomatiseerde benchmark mogelijk maken.
+
+De technische validatie moet uitwijzen in hoeverre en onder welke voorwaarden de benchmark betrouwbaar en herhaalbaar kan worden uitgevoerd, hergebruikt en uitgebreid. Niet-behaalde ontwerpdoelstellingen en beperkingen worden daarbij expliciet vermeld. De conclusie blijft beperkt tot de onderzochte opdrachten, koppelingen en uitvoeringsomstandigheden en biedt geen garantie op volledige foutdetectie, universele toepasbaarheid of didactische effectiviteit.
+
 
