@@ -142,10 +142,14 @@ Inspect bewaart taakgegevens, instellingen, uitvoeringsstatus en individuele en 
 Daarbij moet het vastgestelde foutgedrag worden onderscheiden van de onderliggende codeoorzaak. \textcite{wong2016faultlocalization} beschrijven foutlokalisatie als aanvullende analyse om de codeonderdelen te vinden die een fout veroorzaken. Een mislukte controle wijst die onderdelen niet automatisch aan. De rapportage biedt daarom aanwijzingen voor code-inspectie op basis van het waargenomen gedrag en het beschikbare bewijsmateriaal, zonder automatisch de precieze codeoorzaak vast te stellen.
 
 %---------- Methodologie ------------------------------------------------------
-\section{Methodologie}%
+\section{Methodologie}
 \label{sec:methodologie}
 
-Het ontwerpgerichte onderzoek ontwikkelt en valideert de benchmark tegen vooraf bepaalde eisen \autocite{hevner2004design}. Literatuur- en documentstudie onderbouwen het ontwerp, waarna controles en keten in een PoC worden beproefd. Vervolgens wordt de volledige Copilot-benchmark uitgevoerd. De validatie betreft technische werking en gedocumenteerde gebruiksscenario's; gebruiksgemak bij docenten en leereffecten worden niet empirisch gemeten.
+Dit ontwerpgerichte onderzoek ontwikkelt een benchmark en evalueert of deze aan vooraf vastgelegde eisen voldoet \autocite{hevner2004design}. Literatuur- en documentstudie onderbouwen de kwaliteitseisen en ontwerpkeuzes. Op basis daarvan wordt de benchmark ontworpen en ontwikkeld.
+
+Vervolgens wordt met een proof of concept (PoC) onderzocht of de beoordelingscontroles en de volledige procedure van codegeneratie tot rapportage correct werken. Referentiegevallen met vooraf bekende beoordelingsuitkomsten dienen om de juistheid van de beoordelingen te toetsen. Een tweede AI-codegenerator wordt aangesloten om de vervangbaarheid van de generatorkoppeling te onderzoeken. Ook worden herhaalbaarheid, herbruikbaarheid, uitbreidbaarheid en de uitvoerbaarheid van de gedocumenteerde procedure getoetst.
+
+Na deze technische validatie volgen uitvoeringsreeksen met GitHub Copilot Student. De resultaten worden gebundeld in een matrix die zichtbaar maakt of tekortkomingen worden vastgesteld en hoe vaak deze bij herhaalde generatie terugkeren. De matrix koppelt de beoordelingen aan het verwachte en waargenomen gedrag, de gegenereerde code en het bewijsmateriaal en bevat onderbouwde aanwijzingen voor code-inspectie. Gebruiksgemak bij docenten, begrijpelijkheid van de rapportage voor studenten en leereffecten worden niet empirisch onderzocht.
 
 \subsection{Literatuur- en documentstudie}
 \label{sec:methodologie-literatuur}
