@@ -114,7 +114,7 @@ Ook bij duidelijk vastgelegde verwachtingen moeten de testgevallen de relevante 
 
 Ook wanneer tests bij dezelfde toepassing stabiele uitslagen opleveren, kan een nieuwe generatie voor dezelfde opdracht tot andere testuitslagen leiden doordat de gegenereerde code onderling verschilt. \textcite{ouyang2025nondeterminism} onderzochten 829 programmeerproblemen waarvoor zij ChatGPT telkens vijf uitwerkingen met dezelfde prompt lieten genereren. De uitwerkingen van elk probleem werden met dezelfde testset beoordeeld. Daarbij vonden zij gevallen waarin de ene uitwerking alle tests doorstond, terwijl een andere uitwerking voor dezelfde opdracht geen enkele test doorstond. Een gegenereerde uitwerking die de controles doorstaat, biedt dus nog geen zekerheid dat een volgende generatie voor dezelfde opdracht eveneens zal slagen. Daarom worden in de te ontwikkelen benchmark per opdracht meerdere afzonderlijke toepassingen gegenereerd en met dezelfde controles beoordeeld. De matrix kan vervolgens per kwaliteitseis tonen hoe vaak die bij beoordeelbare uitvoeringen niet wordt gehaald. Zo wordt binnen de onderzochte reeks zichtbaar welke tekortkomingen terugkeren.
 
-Voor het organiseren van deze herhaalde generaties en beoordelingen kunnen softwarecomponenten van bestaande evaluatieframeworks worden hergebruikt. Harbor ondersteunt het toevoegen van nieuwe opdrachten via afzonderlijke taakdefinities waarin instructies, uitvoeringsomgevingen en beoordelingscontroles worden vastgelegd \autocite{harbor2026tasks}. Daarnaast ondersteunt het taakuitvoering met bestaande of zelf ontwikkelde agentkoppelingen en het bundelen van meerdere uitvoeringen \autocite{harbor2026concepts}. De controles en beoordelingsregels van de beoogde benchmark kunnen op deze uitvoering worden aangesloten \autocite{harbor2026verifiers}.
+De variatie tussen generaties onderbouwt het herhaald uitvoeren van dezelfde opdracht. Automatisering biedt hiervoor een aanpak waarbij generatie, beoordeling en resultaatregistratie volgens vooraf vastgelegde stappen worden uitgevoerd. Bestaande evaluatieframeworks bieden technische voorzieningen om zulke uitvoeringsreeksen te organiseren \autocite{harbor2026concepts}. Voor de beoogde benchmark moeten deze voorzieningen worden verbonden met het bouwen en starten van de gegenereerde toepassingen en de eigen onderdelen voor beoordeling, analyse en matrixrapportage. Harbor ondersteunt het toevoegen van nieuwe opdrachten via afzonderlijke taakdefinities waarin instructies, uitvoeringsomgevingen en beoordelingscontroles worden vastgelegd \autocite{harbor2026tasks}. Daarnaast ondersteunt het taakuitvoering met bestaande of zelf ontwikkelde agentkoppelingen en het bundelen van meerdere uitvoeringen \autocite{harbor2026concepts}. De controles en beoordelingsregels van de beoogde benchmark kunnen op deze uitvoering worden aangesloten \autocite{harbor2026verifiers}.
 
 Voor de rapportage is het van belang dat beoordelingen samen met hun onderbouwing raadpleegbaar blijven. De documentatie van Inspect benadrukt dat een score alleen onvoldoende context biedt om te begrijpen wat bij de beoordeling is vergeleken. De beoordeelde uitkomst en een toelichting helpen om na te gaan of een ongunstige beoordeling op een fout in de oplossing of in de beoordelingsprocedure wijst \autocite{inspect2026viewer}. Inspect biedt een gestructureerd logformaat met onder meer taakgegevens, instellingen, uitvoeringsstatussen en beoordelingen \autocite{inspect2026logs}. Programmeerfuncties voor het schrijven en inlezen van deze gegevens en een bestaande viewer maken verdere verwerking en raadpleging mogelijk \autocite{inspect2026logapi,inspect2026viewer}. Voor de beoogde benchmark biedt dit een basis om de matrix als samengevat overzicht te verbinden met de gegevens van afzonderlijke uitvoeringen. Daardoor kunnen docenten achter een gerapporteerde tekortkoming nagaan welke controle is uitgevoerd en welk bewijsmateriaal de beoordeling ondersteunt.
 
@@ -130,177 +130,191 @@ De besproken literatuur biedt inzichten in de beoordeling van gegenereerde code,
 \label{sec:methodologie}
 \label{sec:methodologie-visualisatie}
 
-Dit ontwerpgerichte onderzoek ontwikkelt een benchmark en evalueert of deze aan vooraf vastgelegde eisen voldoet \autocite{hevner2004design}. De aanpak omvat literatuur- en documentanalyse, opdracht- en controleontwikkeling, benchmarkontwikkeling, technische validatie met een proof of concept (PoC) en herhaalde uitvoeringsreeksen. Figuur~\ref{fig:onderzoeksproces} toont deze fasen en de terugkoppeling van validatie naar het ontwerp.
+Dit onderzoek ontwikkelt een herbruikbare, uitbreidbare en geautomatiseerde benchmark voor docenten binnen het traject Full Stack Developer aan HOGENT. Na selectie van opdrachten, een AI-codegenerator en uitvoeringsinstellingen moet de benchmark code genereren, toepassingen bouwen en starten, beoordelingscontroles uitvoeren, uitkomsten analyseren en een matrixrapportage samenstellen. Die matrix verbindt beoordelingen en frequenties van tekortkomingen met code, bewijsmateriaal en aanwijzingen voor code-inspectie. Sjablonen en een docentenhandleiding ondersteunen het uitvoeren en uitbreiden van de benchmark.
+
+De ontwerpgerichte aanpak combineert ontwikkeling en evaluatie, waarbij bevindingen tot aanpassingen aan het ontwerp kunnen leiden \autocite{hevner2004design}. In februari worden literatuur- en documentanalyse en de implementatie van een beperkte technische basis gelijktijdig uitgevoerd. Deze basis verbindt Harbor, een fictieve beoordeling, Inspect en een eerste matrix. Van 1 maart tot en met 4 april wordt zij uitgebreid tot een proof of concept (PoC) met echte controles, verwisselbare generatoren, opdrachtuitbreiding en analyse- en rapportageonderdelen. Deze fase omvat zowel ontwikkeling en beproeving als technische validatie en afronding van de PoC. Van 5 tot en met 11 april worden op deze gevalideerde basis vijf nieuwe opleidingsgerichte opdrachten toegevoegd voor de definitieve uitvoeringsreeksen. De geautomatiseerde uitvoeringsreeksen lopen vervolgens parallel met de bespreking van bevindingen en het afronden van de tekst. Figuur~\ref{fig:onderzoeksproces} toont deze fasering en de terugkoppeling naar het ontwerp.
 
 \begin{figure}[!htbp]
-	\centering
-	\resizebox{\linewidth}{!}{%
-		\setlength{\unitlength}{1mm}%
-		\begin{picture}(88,142)
-			
-			\put(1,125){\framebox(58,15){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{1. Literatuur en opleidingsdocumenten}\\
-						Risico's, kwaliteitseisen en ontwerpkeuzes\\
-						PD1--PD4; onderbouwing OD1--OD5}}}
-			\put(30,125){\vector(0,-1){6}}
-			
-			\put(1,104){\framebox(58,15){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{2. Ontwerp en ontwikkeling}\\
-						Uitvoering, controles, analyse en rapportage\\
-						OD1--OD4}}}
-			\put(30,104){\vector(0,-1){6}}
-			
-			\put(1,83){\framebox(58,15){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{3. PoC en technische validatie}\\
-						Werking, hergebruik en uitbreiding\\
-						Gedocumenteerde procedures; OD5}}}
-			\put(30,83){\vector(0,-1){6}}
-			
-			\put(1,61){\framebox(58,16){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{Geldige beoordelingen mogelijk}\\
-						\textbf{binnen de vastgelegde afbakening?}}}}
-			
-			\put(30,61){\vector(0,-1){10}}
-			\put(32,55){\scriptsize ja}
-			
-			\put(1,35){\framebox(58,16){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{4. Definitieve uitvoeringsreeksen}\\
-						Generatie en beoordeling met Copilot Student\\
-						Analyse en opslag; OD3}}}
-			\put(30,35){\vector(0,-1){9}}
-			
-			\put(1,5){\framebox(58,21){%
-					\parbox{54mm}{\centering\scriptsize
-						\textbf{5. Resultaten en conclusie}\\
-						Beoordelingen van de toepassingen\\
-						in een matrix; OD3--OD4\\
-						Werking en beperkingen van\\
-						de benchmark; OD5}}}
-			
-			% Negatieve uitkomst: bijstellen en opnieuw valideren.
-			\put(59,69){\line(1,0){13}}
-			\put(61,71){\scriptsize nee}
-			\put(72,69){\vector(0,1){14}}
-			
-			\put(63,83){\framebox(22,15){%
-					\parbox{20mm}{\centering\scriptsize
-						Bijstellen en\\
-						opnieuw toetsen}}}
-			\put(74,98){\line(0,1){14}}
-			\put(74,112){\vector(-1,0){15}}
-			
-			% Geen uitvoeringsreeks wanneer geldige beoordelingen
-			% niet haalbaar blijken; beperkingen wel rapporteren.
-			\put(74,83){\vector(0,-1){35}}
-			\put(63,32){\framebox(22,16){%
-					\parbox{20mm}{\centering\scriptsize
-						Indien niet\\
-						haalbaar:\\
-						geen definitieve\\
-						uitvoeringsreeks}}}
-			\put(74,32){\line(0,-1){16}}
-			\put(74,16){\vector(-1,0){15}}
-			
-		\end{picture}%
-	}
-	\caption{Onderzoeksproces. Definitieve uitvoeringen starten alleen wanneer geldige beoordelingen mogelijk zijn. Niet-behaalde ontwerpdoelstellingen en eventuele begrenzingen worden afzonderlijk gerapporteerd.}
-	\label{fig:onderzoeksproces}
+    \centering
+    \resizebox{\linewidth}{!}{%
+        \setlength{\unitlength}{1mm}%
+        \begin{picture}(88,176)
+            % Fase 1: twee gelijktijdige activiteiten in februari.
+            \put(1,142){\framebox(66,31){}}
+            \put(34,169){\makebox(0,0){\scriptsize\textbf{1. Analyse en technische basis}}}
+            \put(34,165){\makebox(0,0){\scriptsize Februari; gelijktijdige activiteiten}}
+            \put(3,147){\framebox(30,15){%
+                \parbox{28mm}{\centering\scriptsize
+                    Literatuur en\\
+                    opleidingsdocumenten\\
+                    Opdrachten en eisen}}}
+            \put(35,147){\framebox(30,15){%
+                \parbox{28mm}{\centering\scriptsize
+                    Harbor-generatie\\
+                    Fictieve beoordeling\\
+                    Inspect en eerste matrix}}}
+            \put(34,144){\makebox(0,0){\scriptsize PD1--PD4 en OD1; eerste draft: 1 maart}}
+            \put(34,142){\vector(0,-1){6}}
+
+            \put(1,114){\framebox(66,22){%
+                \parbox{62mm}{\centering\scriptsize
+                    \textbf{2. PoC ontwikkelen en afronden}\\
+                    1 maart--4 april; vijf weken; OD1--OD5\\
+                    Controles en referentietoepassingen\\
+                    Generatorwisseling, sjablonen en uitbreiding\\
+                    Analyse, rapportage en technische validatie}}}
+            \put(34,114){\vector(0,-1){6}}
+
+            \put(1,86){\framebox(66,22){%
+                \parbox{62mm}{\centering\scriptsize
+                    \textbf{3. Opleidingsgerichte benchmark}\\
+                    5--11 april; een week; PD4 en OD2--OD5\\
+                    Vijf nieuwe opleidingsgerichte opdrachten\\
+                    Opdrachtgebonden controles valideren}}}
+            \put(34,86){\vector(0,-1){6}}
+
+            \put(1,69){\framebox(66,11){%
+                \parbox{62mm}{\centering\scriptsize
+                    \textbf{Geldige beoordelingen mogelijk voor}\\
+                    \textbf{de definitieve uitvoeringsreeksen?}}}}
+            \put(34,69){\vector(0,-1){6}}
+            \put(36,66){\scriptsize ja}
+
+            % Fase 4: automatische uitvoering en tekstafronding lopen parallel.
+            \put(1,34){\framebox(66,29){}}
+            \put(34,59){\makebox(0,0){\scriptsize\textbf{4. Uitvoeringen en resultaatbespreking}}}
+            \put(34,55){\makebox(0,0){\scriptsize Tweede helft april--3 mei; OD3--OD5}}
+            \put(3,39){\framebox(30,13){%
+                \parbox{28mm}{\centering\scriptsize
+                    Automatische reeksen\\
+                    20 generaties per opdracht\\
+                    Matrix en bewijs}}}
+            \put(35,39){\framebox(30,13){%
+                \parbox{28mm}{\centering\scriptsize
+                    Bevindingen en beperkingen\\
+                    Conclusie en tekst\\
+                    Finale draft: 3 mei}}}
+            \put(34,36){\makebox(0,0){\scriptsize Gelijktijdige activiteiten}}
+            \put(34,34){\vector(0,-1){6}}
+
+            \put(1,8){\framebox(66,20){%
+                \parbox{62mm}{\centering\scriptsize
+                    \textbf{5. Feedback en eindafwerking}\\
+                    4--28 mei\\
+                    Definitieve bachelorproef: 28 mei}}}
+
+            % Niet-behaalde validatiecriteria leiden tot bijstelling.
+            \put(67,74.5){\line(1,0){13}}
+            \put(69,76.5){\scriptsize nee}
+            \put(80,74.5){\vector(0,1){15.5}}
+            \put(72,90){\framebox(15,16){%
+                \parbox{13mm}{\centering\scriptsize
+                    Bijstellen\\
+                    en opnieuw\\
+                    toetsen}}}
+            \put(80,106){\line(0,1){19}}
+            \put(80,125){\vector(-1,0){13}}
+        \end{picture}%
+    }
+    \caption{Onderzoeksproces. De analyse en technische basis worden in februari parallel uitgewerkt. De vijf weken voor de PoC omvatten ontwikkeling, beproeving, technische validatie en afronding. Daarna wordt in een week op deze basis voortgebouwd met vijf nieuwe opleidingsgerichte opdrachten. Geautomatiseerde uitvoeringen en resultaatbespreking lopen daarna gelijktijdig. Bij onvoldoende validatie volgt bijstelling; blijkt geldige beoordeling onhaalbaar, dan worden de beperkingen gerapporteerd.}
+    \label{fig:onderzoeksproces}
 \end{figure}
 
 
-\subsection{Literatuur- en documentanalyse}
+\subsection{Analyse en technische basis}
 \label{sec:methodologie-literatuur}
-
-Voor PD1 en PD2 wordt gericht gezocht naar studies over kwaliteitsrisico's van AI-gegenereerde software, beoordeling van volledige webtoepassingen en toepasselijke kwaliteitskaders. Voor OD1--OD5 worden bronnen over evaluatieframeworks, modulariteit, testbetrouwbaarheid en herhaalbare uitvoering betrokken. Zoekplatformen zijn ACM Digital Library, IEEE Xplore en Google Scholar; volledige teksten worden ook via arXiv en auteursrepositories geraadpleegd. Daarnaast worden officiële normen en projectdocumentatie onderzocht.
-
-Bronnen worden geselecteerd op relevantie, actualiteit, autoriteit en methodologische onderbouwing. Zoekopdrachten, selectieredenen en bronbeperkingen worden vastgelegd. Recente AI-studies krijgen voorrang, terwijl oudere bronnen bruikbaar blijven voor fundamentele ontwerp- en testprincipes. De gerichte studie beoogt geen volledige dekking.
-
-Voor PD3 worden HOGENT-studiefiches, cursusinhouden en opdrachtbeschrijvingen geanalyseerd. Voor PD4 worden opdrachtvereisten en toepasselijke kwaliteitscriteria vertaald naar toetsbare eisen; de onderzochte risico's helpen de selectie te prioriteren. Per eis blijft de herkomst vastgelegd, met onderscheid tussen opdrachtvereisten en aanvullende kwaliteitseisen.
-
-\subsection{Opdrachten en beoordelingsopzet}
+\label{sec:methodologie-basis}
 \label{sec:methodologie-opdrachten}
-\label{sec:methodologie-controles}
 
-Er worden vijf full-stackopdrachten geselecteerd of uitgewerkt in React, Java met Spring Boot, Maven en MySQL. De selectie sluit aan bij de opleidingsmaterialen en varieert in functionaliteiten, zoals toegangsrechten, invoervalidatie en samenhangende gegevenswijzigingen. Per opdracht worden functionaliteit, domeinregels en technische voorwaarden vastgelegd. De kwaliteitseisen worden geselecteerd op functioneel belang, relevante risico's, betrouwbare toetsbaarheid en beschikbare ontwikkel- en validatietijd.
+In februari worden twee werkzaamheden gelijktijdig uitgevoerd: de inhoudelijke onderbouwing van de benchmark en het opzetten van een eerste technische keten. De analyse bepaalt welke opdrachten en kwaliteitseisen relevant zijn; de technische basis onderzoekt hoe generatie, resultaatregistratie en rapportage kunnen worden verbonden.
 
-De beoordeling gebruikt een eigen indeling in vier deels overlappende aspecten, op basis van de onderzochte risico's en ISO/IEC 25010 \autocite{iso25010_2023}. Functionele correctheid betreft ontbrekende functies en onjuiste resultaten; robuustheid betreft afwijkende invoer, grensgevallen en ongeldige toestanden. Beveiliging betreft geselecteerde eisen rond gegevensbescherming en toegangsrechten; integratie betreft de samenwerking tussen gebruikersinterface, backend en databank.
+\subsubsection{Literatuur- en documentanalyse}
 
-Voor OD2 worden de eisen vertaald naar controles met vastgelegde beginvoorwaarden, handelingen, verwacht gedrag, bewijsmateriaal en beslisregels. De testomgeving wordt per controle volgens die beginvoorwaarden ingericht. Afhankelijk van de eis onderzoeken de controles gedrag via gebruikersinterface, API en databank zonder onnodig een specifieke implementatie af te dwingen. Aanvullende kwaliteitseisen blijven herkenbaar; het niet behalen van een niet-meegedeelde eis geldt niet automatisch als schending van de generatieopdracht.
+Bronnen worden geselecteerd op hun relevantie voor de deelvragen en de kwaliteit van hun onderbouwing. Voor ontwikkelingen in AI-codegeneratie en evaluatieframeworks krijgt actuele informatie voorrang; voor fundamentele ontwerp- en testprincipes wordt ook oudere vakliteratuur gebruikt.
 
-Browsercontroles gebruiken waar mogelijk semantische kenmerken van interface-elementen, zoals rollen en labels \autocite{playwright2026bestpractices}. Noodzakelijke afspraken over labels of test-ID's worden vooraf in de opdrachtspecificaties opgenomen, met ruimte voor verschillende frontend-implementaties. Tijdens de PoC wordt met vooraf gecontroleerde, correcte interfacevarianten getoetst of de controles deze variatie aankunnen.
+Voor PD1 en PD2 wordt de literatuurstudie verdiept met bronnen over softwarekwaliteit en kwaliteitsrisico's van AI-gegenereerde toepassingen. ISO/IEC 25010 wordt gebruikt om relevante kwaliteitskenmerken te onderscheiden; studies zoals BackendForge en FullStack-Bench helpen bepalen welke gedragingen en tekortkomingen aandacht verdienen \autocite{iso25010_2023,guo2026backendforge,lu2026fullstack}.
 
-\subsection{Ontwerp en ontwikkeling}
+Voor PD3 worden HOGENT-studiefiches, cursusinhouden en opdrachtbeschrijvingen onderzocht om te bepalen welke functionaliteiten en programmeerconcepten relevant zijn voor de benchmarkopdrachten en hoe de afgebakende technologieën daarbij worden toegepast. De bevindingen worden samengebracht in een overzicht van opleidingsinhoud, kwaliteitscriteria en risico's. Voor PD4 worden op basis van deze analyse mogelijke benchmarkopdrachten en toetsbare kwaliteitseisen uitgewerkt. Bij elke eis wordt aangegeven op welke opdrachtvereiste of welk kwaliteitscriterium die is gebaseerd. De selectie houdt rekening met functioneel belang, risico, toetsbaarheid en beschikbare ontwikkeltijd. De selectie en eerste specificaties van zowel de twee PoC-opdrachten als de vijf nieuwe opdrachten voor de definitieve uitvoeringsreeksen worden tijdens deze analyse voorbereid en gedurende de PoC-fase verfijnd. Deze afstemming op de opleidingscontext sluit aan bij BetterBench \autocite{reuel2024betterbench}.
+
+Voor OD1 wordt de documentatie van Harbor en Inspect onderzocht op bruikbare voorzieningen voor opdrachtuitvoering, opdrachtuitbreiding, generatorwisseling en resultaatregistratie. Voor OD2--OD4 worden bronnen bestudeerd over beoordelingscontroles, classificatie en rapportage met bewijs en codeverwijzingen. Voor OD5 worden evaluatiemethoden onderzocht voor de afzonderlijke onderdelen en de volledige benchmarkketen.
+
+\subsubsection{Implementatie van de technische basis}
+
+Parallel wordt een beperkte technische basis geïmplementeerd. Via één beschikbare Harbor-generatorkoppeling wordt een bestaande Harbor-opdracht of een eenvoudige eigen opdracht uitgevoerd \autocite{harbor2026tasks,harbor2026concepts}. Een tijdelijk beoordelingsonderdeel levert vooraf ingestelde testuitkomsten en voorbeeldbewijs. Eigen code exporteert de fictieve beoordelingsresultaten en uitvoeringsgegevens naar het Inspect-logformaat, zodat ze in de bestaande Inspect-viewer kunnen worden geraadpleegd \autocite{inspect2026logapi,inspect2026viewer}. Een eigen rapportageonderdeel verwerkt dezelfde gegevens daarnaast tot een eerste eenvoudige matrix.
+
+\subsubsection{Beproeving en haalbaarheid}
+
+De technische basis wordt vervolgens beproefd door de beschreven stappen als één keten uit te voeren. Daarbij wordt gecontroleerd of de uitvoeringsgegevens en fictieve beoordelingsresultaten correct worden doorgegeven, opgeslagen en opnieuw ingelezen, en juist worden weergegeven in de Inspect-viewer en de eigen matrix. De fictieve uitkomsten vormen geen kwaliteitsbeoordeling van de gegenereerde code en tellen niet mee als onderzoeksresultaten. Echte beoordelingscontroles, verwisselbare generatoren, uitbreidingssjablonen en de inhoudelijke matrixrapportage worden in de volgende fase ontwikkeld. Toegang, gebruiksvoorwaarden, dienstlimieten, doorlooptijd en benodigde opvolging worden bijgehouden als eerste haalbaarheidsbevindingen. De fase levert een technische basis, eerste opdrachtspecificaties en een eerste draft op 1 maart op.
+
+
+\subsection{Ontwikkeling, beproeving en afronding van de PoC}
 \label{sec:methodologie-benchmark}
 \label{sec:methodologie-docentgebruik}
+\label{sec:methodologie-controles}
+\label{sec:methodologie-validatie}
 
-Voor OD1 wordt Harbor als technische basis benut voor generatoraansturing, taakuitvoering en het aansluiten van eigen controles \autocite{harbor2026agents,harbor2026verifiers}. De eigen ontwikkeling omvat opleidingsgerichte opdrachtdefinities, controles, analyse, resultaatopslag en matrixrapportage. Het architectuurontwerp legt verantwoordelijkheden en gegevensuitwisseling vast, met als doel opdrachten en generatoren te kunnen toevoegen zonder wijziging van de gemeenschappelijke benchmarklogica.
+Van 1 maart tot en met 4 april worden vijf weken voorzien om de technische basis uit te breiden tot een werkende en technisch gevalideerde PoC voor twee opleidingsgerichte full-stackopdrachten binnen React, Java met Spring Boot, Maven en MySQL.
 
-GitHub Copilot Student vormt het hoofdscenario vanwege de gratis studententoegang \autocite{github2026studentaccess}, met automatische modelselectie als vaste configuratie \autocite{github2026modelaccess}. Een tweede generator wordt geselecteerd op beschikbare Harbor-ondersteuning, geautomatiseerde aanstuurbaarheid, bestandsuitvoer en beschikbare toegang en middelen. Blijkt deze niet inzetbaar, dan wordt een andere generator volgens dezelfde criteria geselecteerd. Als geen tweede koppeling haalbaar is, wordt generatorvervangbaarheid als niet-aangetoond ontwerpdoel gerapporteerd en wordt de onderzoeksomvang met de promotor herzien.
+\subsubsection{Technische opbouw en uitbreidbaarheid}
 
-Vóór ontwikkeling van de opdrachtgebonden controles wordt nagegaan of de actuele account- en gebruiksvoorwaarden geautomatiseerde, herhaalde agentische aansturing via de CLI en Harbor toelaten en of toegang, gebruikslimieten en beschikbare middelen volstaan. Beperkte voorbereidende proeven geven een eerste haalbaarheidsindicatie; vroeg in het onderzoek wordt de volledige route van generatie tot beoordeling met een afgebakende opdracht beproefd. Daarbij worden doorlooptijd, dienstverbruik en benodigde opvolging gemeten voor een eerste haalbaarheidsraming. Op basis daarvan wordt beslist of de gekozen aanpak wordt voortgezet of vóór verdere ontwikkeling wordt bijgesteld. Bevindingen en gebruikte versies worden vastgelegd.
+Voor OD1 worden opdrachten, generatorkoppelingen, controles en resultaatverwerking als afzonderlijke onderdelen uitgewerkt. De aansturing verbindt generatie, bouwen en starten, beoordeling, analyse en rapportage tot één geautomatiseerde keten. Python ondersteunt de koppeling en verwerking; Docker wordt ingezet voor afgebakende uitvoeringsomgevingen. Voor de beoordeling worden geautomatiseerde browser-, API- en databankcontroles ontwikkeld. De concrete hulpmiddelen voor browserautomatisering worden tijdens het ontwerp geselecteerd. Figuur~\ref{fig:benchmarkflow} toont de keten die in deze fase wordt opgebouwd.
 
-Python, Docker en Playwright zijn voorzien voor integratie en verwerking, afgebakende uitvoeringsomgevingen en browsercontroles. Ook API- en databankcontroles worden uitgewerkt. Resultaten worden via de log-API naar het Inspect-logformaat geëxporteerd voor raadpleging in de bestaande viewer. Versiebeheer en opslag verbinden uitvoeringen, beoordelingen, code en bewijsmateriaal. Figuur~\ref{fig:benchmarkflow} toont de uitvoeringsketen.
-
-De bediening wordt tijdens het ontwerp bepaald, met sjablonen en configuraties als uitgangspunt. Daarbij wordt onderzocht welke controles herbruikbaar zijn en wanneer aanvullende testcode nodig is. Bestandsbewerking, een gebruikersinterface of een combinatie blijven mogelijke bedieningsvormen. Een docentenhandleiding beschrijft installatie, uitvoering, uitbreiding en export van het analysemateriaal.
+De Harbor-integratie wordt uitgebreid met een verwisselbare generatorkoppeling en ondersteuning voor nieuwe opdrachten \autocite{harbor2026tasks,harbor2026concepts,harbor2026verifiers}. Een tweede generator wordt geselecteerd op de beschikbaarheid van een geschikte Harbor-koppeling, de mogelijkheid tot geautomatiseerde aansturing en bestandsuitvoer, en de benodigde toegang en middelen. Nieuwe opdrachten worden toegevoegd aan de hand van sjablonen. Bij het uitwerken van deze sjablonen wordt onderzocht welke beoordelingscontroles via configuratie voor nieuwe opdrachten kunnen worden hergebruikt en wanneer aanvullende testcode nodig is. De bedieningsvorm wordt tijdens het ontwerp bepaald; een docentenhandleiding beschrijft uitvoering, uitbreiding, generatorwisseling en export.
 
 \begin{figure}[!htbp]
 	\centering
 	\resizebox{\linewidth}{!}{%
 		\setlength{\unitlength}{1mm}%
 		\begin{picture}(88,164)
-			
+
 			\put(4,148){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
 						\textbf{Selectie via configuratie}\\
 						Opdracht, ondersteunde generator en instellingen}}}
 			\put(36,148){\vector(0,-1){7}}
-			
+
 			\put(4,127){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
-						\textbf{Generatie via de gekozen koppeling}\\
+						\textbf{Generatie via Harbor-koppeling}\\
 						Copilot Student \textbf{of} een andere generator\\
 						Projectbestanden, status en uitvoeringsgegevens}}}
 			\put(36,127){\vector(0,-1){7}}
-			
+
 			\put(4,106){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
 						\textbf{Bouwen en starten}\\
 						Afgebakende omgeving en vaste beginvoorwaarden}}}
 			\put(36,106){\vector(0,-1){7}}
-			
+
 			\put(4,85){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
 						\textbf{Beoordelingscontroles}\\
 						Gebruikersinterface, API en databank\\
 						Waargenomen uitkomsten en bewijsmateriaal}}}
 			\put(36,85){\vector(0,-1){7}}
-			
+
 			\put(4,64){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
 						\textbf{Analyse en classificatie}\\
 						Geslaagd, mislukt of niet-beoordeelbaar\\
 						Reden en onderbouwing}}}
 			\put(36,64){\vector(0,-1){7}}
-			
+
 			\put(4,43){\framebox(64,14){%
 					\parbox{60mm}{\centering\scriptsize
-						\textbf{Opslag per uitvoering}\\
-						Beoordelingen, code, bewijs en versies}}}
+						\textbf{Opslag en Inspect-export}\\
+						Beoordelingen, code, bewijs en versies\\
+						Raadpleging in de Inspect-viewer}}}
 			\put(36,43){\vector(0,-1){14}}
 			\put(39,34){\scriptsize meerdere uitvoeringen}
-			
+
 			\put(4,5){\framebox(64,24){%
 					\parbox{60mm}{\centering\scriptsize
 						\textbf{Matrixrapportage}\\
-						Beoordelingen en frequenties per opdracht en controle\\
+						Beoordelingen en frequenties per opdracht en kwaliteitseis\\
 						Verwijzingen naar code en bewijsmateriaal\\
 						Onderbouwde aanwijzingen voor code-inspectie}}}
-			
+
 			% Generatie-, bouw- en startfouten gaan naar de analyse.
 			\put(68,134){\line(1,0){9}}
 			\put(68,113){\line(1,0){9}}
@@ -308,115 +322,142 @@ De bediening wordt tijdens het ontwerp bepaald, met sjablonen en configuraties a
 			\put(77,71){\vector(-1,0){9}}
 			\put(81,81){\rotatebox{90}{%
 					\scriptsize generatie-, bouw- of startfout}}
-			
+
 		\end{picture}%
 	}
-	\caption{Eén geautomatiseerde uitvoering via een gekozen generatorkoppeling en verwerking van meerdere opgeslagen uitvoeringen tot een matrix. Foutstatussen blijven bewaard; geblokkeerde controles zijn niet-beoordeelbaar.}
+	\caption{Uitvoeringsketen van de uiteindelijke benchmark. De technische basis uit februari verbindt Harbor-generatie, een fictieve beoordeling, Inspect-export en een voorlopige matrix. De bouw- en startlogica, echte controles en inhoudelijke analyse en rapportage worden in de PoC uitgewerkt. Foutstatussen blijven bewaard; geblokkeerde controles zijn niet-beoordeelbaar.}
 	\label{fig:benchmarkflow}
 \end{figure}
 
+\subsubsection{Beoordelingscontroles en referentiegevallen}
 
-\subsection{PoC en technische validatie}
-\label{sec:methodologie-validatie}
+Voor OD2 worden de geselecteerde kwaliteitseisen uitgewerkt in controles met vastgelegde beginvoorwaarden, handelingen, verwachte uitkomsten, benodigde waarnemingen en beoordelingsregels. De controles worden geordend volgens de eigen indeling in functionele correctheid, robuustheid, beveiliging en integratie. De opdrachtbeschrijving vermeldt vooraf welke functionaliteit en kwaliteitseisen van de gegenereerde toepassing worden verwacht. Daaruit worden de verwachte uitkomsten en beoordelingsregels afgeleid die samen het testorakel vormen \autocite{barr2015oracle}. Als een opdracht voorschrijft dat gebruikers uitsluitend hun eigen reservaties mogen wijzigen, legt het testorakel bijvoorbeeld vast dat een wijzigingspoging aan andermans reservatie moet worden geweigerd en die reservatie ongewijzigd moet blijven. De benchmark richt de testomgeving volgens de beginvoorwaarden in, voert de handelingen uit en vergelijkt de waarnemingen met deze verwachtingen. De concrete beoordelingsscripts en testgegevens blijven buiten het bereik van de generator.
 
-Voor OD5 zijn twee opdrachten met twee generatoren en vijf uitvoeringen per combinatie gepland: twintig PoC-generaties. De eerste opdracht dient voor ontwikkeling en beproeving; de tweede toetst de uitbreidingsprocedure. De PoC onderzoekt de volledige keten en de ontwerpdoelstellingen voor herhaalbaarheid, hergebruik, uitbreiding en gedocumenteerde bediening.
+FullStack-Bench combineert browserinteracties, API-verzoeken en controles van de databankinhoud bij de beoordeling van full-stacktoepassingen \autocite{lu2026fullstack}. Ook in de te ontwikkelen benchmark worden deze controlevormen afhankelijk van de kwaliteitseis gecombineerd, zodat de samenwerking tussen applicatielagen kan worden onderzocht. Zo kan bijvoorbeeld worden nagegaan of een zichtbaar geslaagde invoerhandeling ook tot de vereiste opslag van gegevens leidt. Browsercontroles gebruiken waar mogelijk rollen en labels; noodzakelijke interfaceafspraken worden vooraf in de opdracht opgenomen \autocite{playwright2026bestpractices}.
 
-Voor ieder controlepunt worden correcte en bewust defecte referentiegevallen gebruikt. De verwachte beoordeling en motivering vanuit de eis worden vastgelegd voordat de automatische controle wordt uitgevoerd. Een afzonderlijke verificatie, bijvoorbeeld handmatige inspectie van gedrag en code, onderbouwt die verwachting; de controle-uitkomst zelf geldt daarvoor niet als bewijs. Hiermee wordt getoetst of controles correct gedrag aanvaarden en de geselecteerde fouten herkennen. Ook foutafhandeling en resultaatverwerking worden aan vooraf bekende uitkomsten getoetst, waaronder classificaties, frequenties en bewijsverwijzingen.
+Correcte en bewust defecte referentietoepassingen worden ontwikkeld om de controles al tijdens de ontwikkeling te beproeven. Verwacht gedrag en verwachte beoordelingen worden vanuit de eisen vastgelegd en onafhankelijk nagegaan door inspectie van gedrag en code. Deze referentiegevallen vormen ook de basis voor de technische validatie van het detectievermogen en de testbetrouwbaarheid \autocite{liu2025testadequacy,luo2014flaky}.
 
-Bij generatorwisseling blijven opdrachtdefinities, controles en gemeenschappelijke benchmarklogica behouden. Bij opdrachtuitbreiding wordt nagegaan of configureerbare en aanvullende controles zonder wijziging van die gemeenschappelijke logica kunnen worden aangesloten. De onderzoeker doorloopt de gedocumenteerde procedures in een opnieuw ingerichte omgeving en controleert of geëxporteerd materiaal buiten de oorspronkelijke benchmarkomgeving raadpleegbaar blijft.
+\subsubsection{Analyse en inspectieaanwijzingen}
 
-Voor iedere proef worden acceptatiecriteria vooraf vastgelegd. Inspectieaanwijzingen worden getoetst aan vooraf bekende koppelingen tussen controles, functionaliteit en code in de referentiegevallen. Codeverwijzingen moeten naar bestaande onderdelen leiden, bij de gecontroleerde route of functionaliteit horen en door het bewijsmateriaal worden ondersteund. Vastgestelde controle- en omgevingsfouten leiden tot bijstelling en herhaalde validatie. Alleen controles die de geselecteerde referentiegevallen correct beoordelen, worden voor definitieve beoordelingen ingezet. Definitieve uitvoeringsreeksen starten alleen wanneer geldige beoordelingen mogelijk zijn. Niet-behaalde ontwerpdoelstellingen en begrenzingen worden gerapporteerd. Ook de overige opdrachten en controles worden vóór deze reeksen gevalideerd.
+Voor OD3 worden de controle-uitkomsten geclassificeerd en geanalyseerd om terugkerende tekortkomingen en aanknopingspunten voor code-inspectie vast te stellen. De beoordeling is \emph{geslaagd} wanneer het verwachte gedrag is aangetoond en \emph{mislukt} wanneer een schending door de toepassing is vastgesteld. Bij een geblokkeerde controle of onvoldoende bewijs wordt de uitkomst \emph{niet-beoordeelbaar}, met vermelding van de reden. Controle- en omgevingsproblemen worden daarbij onderscheiden van toepassingsfouten. Bouw- en startfouten worden afzonderlijk geregistreerd; daardoor geblokkeerde kwaliteitseisen worden niet automatisch als geschonden beschouwd.
 
-\subsection{Uitvoeringsreeksen, analyse en rapportage}
+De beoordelingen worden vervolgens per opdracht en kwaliteitseis samengebracht om te onderzoeken welke tekortkomingen bij meerdere generaties terugkeren. Deze vergelijking sluit aan bij de beschreven variatie tussen gegenereerde oplossingen \autocite{ouyang2025nondeterminism}. De frequentie wordt berekend als het aantal mislukte beoordelingen gedeeld door het aantal geslaagde en mislukte beoordelingen samen. Bij vijf mislukte, twaalf geslaagde en drie niet-beoordeelbare uitkomsten gaat het bijvoorbeeld om vijf van de zeventien beoordeelbare toepassingen. Iedere toepassing telt per eis eenmaal mee, ongeacht het aantal uitgevoerde tests. Niet-beoordeelbare uitkomsten en hun redenen blijven afzonderlijk zichtbaar; bij nul beoordeelbare toepassingen wordt geen frequentie berekend.
+
+Dezelfde controle-uitkomsten en bewijsgegevens worden gebruikt om inspectieaanwijzingen af te leiden. Daarvoor worden regels ontwikkeld die de geteste handeling verbinden met aantoonbaar betrokken code. Bij een onterecht toegestane wijziging van andermans reservatie wordt bijvoorbeeld onderzocht welke methode de geteste API-route afhandelt. Een onderbouwde verwijzing naar die methode biedt een beginpunt om de verwerking van gebruikersrechten te onderzoeken. Voor het vastleggen van de bevinding, toelichting en relevante codelocatie wordt inspiratie gehaald uit SARIF \autocite[par.~3.27]{oasis2023sarif}.
+
+\subsubsection{Matrixrapportage}
+
+Voor OD4 worden de beoordelingen, frequenties en afgeleide inspectieaanwijzingen samengebracht in een matrix. Deze verbindt de uitkomsten met verwacht en waargenomen gedrag, code en bewijsmateriaal. Allure en SARIF dienen als inspiratie voor de rapportagestructuur \autocite{allure2026steps,oasis2023sarif}. De matrix wordt exporteerbaar gemaakt en de onderliggende uitvoeringsgegevens blijven via Inspect raadpleegbaar.
+
+\subsubsection{Technische validatie en afronding}
+
+Voor OD5 wordt de technische validatie tijdens deze PoC-fase uitgevoerd. Vooraf vastgelegde acceptatiecriteria bepalen of de controles, resultaatverwerking en volledige keten aan de eisen voldoen. Dit operationaliseert de evaluatie van de ontwikkelde oplossing binnen ontwerpgericht onderzoek \autocite{hevner2004design}.
+
+Met de onafhankelijk gecontroleerde referentiegevallen wordt nagegaan of correct gedrag wordt aanvaard, aangebrachte tekortkomingen worden herkend en herhaalde uitvoering stabiele uitslagen oplevert. Ook toegestane interfacevarianten worden onderzocht. De resultaatverwerking wordt daarnaast met vooraf bekende uitkomsten beproefd: classificaties, frequenties en bewijsverwijzingen moeten met de verwachtingen overeenkomen. Inspectieaanwijzingen moeten naar bestaande code leiden, bij de onderzochte functionaliteit horen en door de beschikbare gegevens worden ondersteund.
+
+De volledige keten wordt beproefd met twee opleidingsgerichte full-stackopdrachten en twee AI-codegeneratoren: GitHub Copilot Student en de geselecteerde tweede generator. Iedere generator werkt elke opdracht vijfmaal afzonderlijk uit, wat één reeks van twintig proefuitvoeringen oplevert. Daarbij wordt onderzocht of de keten zonder handmatige overdracht tussen stappen werkt, fouten en tijdslimieten correct registreert en andere uitvoeringen kan voortzetten wanneer één toepassing niet uitvoerbaar blijkt.
+
+Bij generatorwisseling en het toevoegen van een opdracht wordt nagegaan of de gemeenschappelijke benchmarklogica behouden blijft. De onderzoeker doorloopt de handleiding in een opnieuw ingerichte omgeving en controleert of geëxporteerd analysemateriaal daar raadpleegbaar is. Bevindingen leiden waar nodig tot gerichte correcties en hertoetsing van de betrokken onderdelen. De fase levert op 4 april een afgeronde PoC en een validatieverslag met aangetoonde eigenschappen en vastgestelde beperkingen op. De resultaten van de twintig proefuitvoeringen, eerdere ontwikkelproeven en referentiegevallen worden afzonderlijk geregistreerd en niet meegenomen in de definitieve uitvoeringsreeksen.
+
+\subsection{Uitwerking van de opleidingsgerichte benchmark}
+\label{sec:methodologie-uitbreiding}
+
+Van 5 tot en met 11 april wordt op de afgeronde PoC voortgebouwd door vijf nieuwe opleidingsgerichte full-stackopdrachten toe te voegen. Deze opdrachten vormen de basis voor de definitieve uitvoeringsreeksen en staan los van de twee opdrachten waarmee de PoC is beproefd. De eerder voorbereide opdrachtspecificaties en kwaliteitseisen worden afgewerkt volgens de ontwikkelde sjablonen.
+
+De technische keten, generatorkoppelingen, analyse en rapportage uit de PoC worden hergebruikt. Voor iedere nieuwe opdracht worden de beoordelingscontroles geconfigureerd en waar nodig aangevuld met opdrachtgebonden testcode en referentiegevallen. Met die referentiegevallen wordt nagegaan of de controles voor de nieuwe opdracht de verwachte beoordelingen opleveren. De werkzaamheden richten zich daarmee op het toepassen van de gevalideerde PoC op nieuwe opleidingsinhoud.
+
+Voor de definitieve uitvoeringsreeksen worden de te gebruiken opdracht-, controle- en benchmarkversies vastgelegd. Niet-behaalde ontwerpdoelstellingen en beperkingen worden gerapporteerd; de reeksen starten alleen wanneer geldige beoordelingen mogelijk zijn.
+
+
+\subsection{Geautomatiseerde uitvoeringen en resultaatbespreking}
 \label{sec:methodologie-hoofdmetingen}
 \label{sec:methodologie-vergelijkingsmatrix}
 
-Na validatie zijn per opdracht twintig nieuwe uitvoeringen met Copilot Student gepland: honderd generaties. Samen met de PoC zijn dat honderdtwintig geplande generaties, exclusief referentiegevallen en ontwikkelproeven. PoC-resultaten tellen niet mee in de definitieve reeksen. Vóór deze reeksen worden de opdracht-, controle- en benchmarkversies vastgelegd.
+Vanaf de tweede helft van april wordt de afgeronde benchmark uitgevoerd met de vijf opleidingsgerichte opdrachten. Per opdracht worden twintig afzonderlijke toepassingen gegenereerd met GitHub Copilot Student: honderd generaties in totaal. De benchmark beoordeelt de toepassingen en verwerkt de uitkomsten automatisch in de matrix volgens de tijdens de PoC ontwikkelde en gevalideerde werkwijze voor OD3 en OD4.
 
-Iedere generatie start in een nieuwe sessie en lege werkmap met de vastgelegde opdracht en toegestane hulpmiddelen. Beoordelingsscripts, testgegevens en referentiegevallen blijven buiten het bereik van de generator. Toepassingen worden gebouwd en gestart in afgebakende testomgevingen met beperkte toegangsrechten en synthetische gegevens; persoonlijke bestanden en aanmeldgegevens worden afgeschermd. Vooraf worden eindconditie, tijdslimiet en omgang met dienstonderbrekingen vastgelegd. De generator mag tijdens de generatie zelfstandig bouwen en herstellen; daarna blijft de code ongewijzigd. Alle pogingen, ook onvolledige en niet-uitvoerbare toepassingen, blijven geregistreerd, met uitvoeringsdatum, configuratie, softwareversies en beschikbare modelinformatie.
+Iedere generatie begint in een nieuwe sessie en lege werkmap, met de vooraf vastgelegde opdracht en instellingen. Beoordelingsscripts en referentiegevallen blijven buiten het bereik van de generator. De gegenereerde code wordt niet handmatig aangepast of met herstelprompts verbeterd. Alle pogingen blijven geregistreerd, inclusief onvolledige toepassingen en bouw- of startfouten. Per uitvoering worden de gebruikte versies, instellingen en beschikbare modelinformatie bewaard. Omdat Copilot Student automatische modelselectie gebruikt, betreft herhaalbaarheid de gevolgde procedure en vastgelegde instellingen; identieke code of hetzelfde onderliggende model wordt niet verondersteld \autocite{github2026automodelselection}.
 
-Het CLI-scenario betreft autonome opdrachtuitwerking en wordt niet als representatief voor het gebruik door studenten beschouwd. Bij automatische modelselectie kan het gebruikte model wijzigen \autocite{github2026automodelselection}; modelinformatie is mogelijk niet volledig beschikbaar. Herhaalbaarheid betreft daarom de vastgelegde procedure en beschikbare instellingen, niet een gegarandeerd gelijk model.
+Tijdens de geautomatiseerde uitvoeringsreeksen worden de voortgang en eventuele uitvoeringsproblemen opgevolgd. Gelijktijdig worden de technische validatie uit OD5 en de ervaringen met de definitieve uitvoeringen besproken. Daarbij staat centraal in hoeverre de benchmark aan de vastgelegde eisen voldoet en welke beperkingen de interpretatie van het opgeleverde analysemateriaal beïnvloeden. Deze bevindingen vormen de basis voor het beantwoorden van de hoofdonderzoeksvraag. Na voltooiing van de uitvoeringsreeksen worden de matrixrapportage en de bespreking afgerond, met een finale draft op 3 mei.
 
-Voor OD3 worden de controleresultaten volgens vaste beslisregels geclassificeerd. Bewijs van het verwachte gedrag leidt tot \emph{geslaagd}; een aangetoonde, aan de toepassing toeschrijfbare schending tot \emph{mislukt}. Onvoldoende bewijs of een geblokkeerde controle leidt tot \emph{niet-beoordeelbaar}. Daarbij wordt de reden onderscheiden als toepassingsblokkade, controlefout, omgevings- of dienstprobleem, of nog onbepaalde oorzaak. Een locator die een aanwezig, correct interface-element mist, geldt als controlefout; die controle blijft niet-beoordeelbaar. Aan de toepassing toeschrijfbare bouw- en startfouten worden afzonderlijk als blokkerende tekortkomingen geregistreerd; zij bewijzen geen schending van iedere geblokkeerde eis. Herbeoordelingen worden onderbouwd geregistreerd, met behoud van de oorspronkelijke uitkomst en zonder extra telling van dezelfde uitvoering.
 
-Per opdracht en gecontroleerde eis wordt de frequentie berekend als het aantal uitvoeringen met een vastgestelde tekortkoming gedeeld door het aantal beoordeelbare uitvoeringen. Per uitvoering en eis telt één beoordeling, ook als meerdere tests falen. Bij nul beoordeelbare uitvoeringen is de frequentie niet bepaald. Naast teller en noemer blijven aantallen niet-beoordeelbare uitkomsten per reden zichtbaar. De frequenties beschrijven uitsluitend de onderzochte beoordeelbare uitvoeringen.
+\subsection{Feedback en eindafwerking}
+\label{sec:methodologie-eindafwerking}
 
-Voor OD4 worden beoordelingen en frequenties automatisch gebundeld in een matrix, met verwijzingen naar code, bewijsmateriaal en inspectieaanwijzingen. Een aanwijzing verbindt de betrokken controle en het bewijs met aantoonbaar gerelateerde functionaliteit of code. Bij een falende \texttt{POST /api/reservaties}-controle kan zij bijvoorbeeld verzoek en respons koppelen aan de handler voor die route, mits deze uit de code is te herleiden. Dit biedt een beginpunt voor inspectie, zonder een precieze codeoorzaak vast te stellen. Wanneer het bewijs geen betrouwbare inspectieaanwijzing ondersteunt, wordt dit vermeld en blijven de beoordeling en het bewijsmateriaal afzonderlijk beschikbaar. De concrete afleidingsregels worden tijdens het ontwerp uitgewerkt. Resultaten van inhoudelijk verschillende opdracht-, controle- of generatorconfiguraties worden afzonderlijk verwerkt. Vastgestelde tekortkomingen worden zonder oorzaakanalyse niet opgeteld als unieke programmeerfouten.
+Van 4 tot en met 28 mei wordt feedback verwerkt en worden eindredactie, documentatie, bronnen en bijlagen gecontroleerd. De definitieve bachelorproef wordt op 28 mei opgeleverd.
+
 
 \subsection{Planning en op te leveren resultaten}
 \label{sec:methodologie-planning}
 
-De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per week. Tabel~\ref{tab:onderzoeksplanning} geeft de fasen en resultaten weer. Ontwikkeling, validatie en documentatie verlopen gedeeltelijk parallel; schrijven en feedback verwerken lopen door tijdens alle fasen.
+De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per week. Tabel~\ref{tab:onderzoeksplanning} volgt dezelfde fasering als Figuur~\ref{fig:onderzoeksproces}. In februari lopen analyse en technische implementatie parallel. Voor de ontwikkeling, beproeving, technische validatie en afronding van de PoC worden vijf weken voorzien, van 1 maart tot en met 4 april. Daarna volgt één week, van 5 tot en met 11 april, om vijf nieuwe opleidingsgerichte opdrachten en hun controles op de gevalideerde basis uit te werken. Vanaf de tweede helft van april lopen geautomatiseerde uitvoeringen en het bespreken van bevindingen en afronden van de tekst gelijktijdig. Schrijven, documenteren en feedback verwerken lopen ook tijdens de eerdere fasen door.
 
 \par\medskip
 \noindent\begin{minipage}{\linewidth}
-	\footnotesize
-	\refstepcounter{table}\label{tab:onderzoeksplanning}
-	\textbf{Tabel~\thetable: Planning en resultaten (2027).}
-	\par\smallskip
-	\begingroup
-	\setlength{\tabcolsep}{3pt}
-	\renewcommand{\arraystretch}{1.0}
-	
-	\begin{tabular}{@{}p{0.23\linewidth}p{\dimexpr0.77\linewidth-6pt\relax}@{}}
-		\toprule
-		\textbf{Periode} & \textbf{Activiteiten en resultaten} \tabularnewline
-		\midrule
-		
-		\raggedright Februari &
-		\raggedright
-		Literatuur en opleidingsmaterialen analyseren;
-		opdrachten en eisen specificeren;
-		Harbor-voorzieningen onderzoeken en de volledige
-		generatie-, bouw-, start- en beoordelingsroute
-		met een afgebakende full-stackopdracht beproeven.
-		\par\smallskip
-		\textit{Resultaat:} onderbouwd architectuurontwerp,
-		eerste opdrachtspecificaties, haalbaarheidsbevindingen
-		en eerste draft op 1 maart.
-		\tabularnewline
-		\addlinespace
-		
-		\raggedright Maart &
-		\raggedright
-		Benchmark ontwikkelen; tweede generator aansluiten;
-		controles en referentiegevallen ontwikkelen en beproeven;
-		documentatie en export uitwerken.
-		\par\smallskip
-		\textit{Resultaat:} benchmarkonderdelen en eerste
-		validatieresultaten.
-		\tabularnewline
-		\addlinespace
-		
-		\raggedright Eerste helft april &
-		\raggedright
-		PoC afronden; keten, opdrachten, uitbreidingen en
-		gedocumenteerde procedures toetsen; zo nodig bijstellen.
-		\par\smallskip
-		\textit{Resultaat:} validatieverslag en besluit over
-		gereedheid voor definitieve uitvoeringen.
-		\tabularnewline
-		\addlinespace
-		
-		\raggedright Tweede helft april &
-		\raggedright
-		Definitieve Copilot-uitvoeringsreeksen uitvoeren,
-		opvolgen en analyseren.
-		\par\smallskip
-		\textit{Resultaat:} beoordelingsgegevens,
-		bewijsmateriaal en matrix.
-		\tabularnewline
-		\addlinespace
-		
-		\raggedright Eind april -- 3 mei &
-		\raggedright
-		Bevindingen en beperkingen bespreken;
-		conclusie en tekst afronden.
-		\par\smallskip
-		\textit{Resultaat:} finale draft op 3 mei.
-		\tabularnewline
-		\addlinespace
-		
+    \footnotesize
+    \refstepcounter{table}\label{tab:onderzoeksplanning}
+    \textbf{Tabel~\thetable: Planning en resultaten (2027).}
+    \par\smallskip
+    \begingroup
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.0}
+
+    \begin{tabular}{@{}p{0.23\linewidth}p{\dimexpr0.77\linewidth-6pt\relax}@{}}
+        \toprule
+        \textbf{Periode} & \textbf{Activiteiten en resultaten} \tabularnewline
+        \midrule
+
+        \raggedright Februari &
+        \raggedright
+        Gelijktijdig literatuur en opleidingsmaterialen analyseren
+        en een technische basis implementeren:
+        opdrachtgeneratie via Harbor, fictieve beoordeling,
+        Inspect-export en raadpleging, en een eerste eenvoudige matrix.
+        Eerste opleidingsopdrachten en kwaliteitseisen specificeren.
+        \par\smallskip
+        \textit{Resultaat:} werkende technische basis,
+        eerste opdrachtspecificaties en haalbaarheidsbevindingen;
+        eerste draft op 1 maart.
+        \tabularnewline
+        \addlinespace
+
+        \raggedright 1 maart--4 april\par (vijf weken) &
+        \raggedright
+        PoC ontwikkelen, beproeven en afronden: verwisselbare
+        generatoren, opdrachtuitbreiding, sjablonen, controles en
+        referentietoepassingen, analyse en matrixrapportage.
+        Inspect-integratie en docentenhandleiding uitwerken;
+        afzonderlijke onderdelen en de volledige keten technisch
+        valideren. Specificaties voor de vijf nieuwe opdrachten verfijnen.
+        \par\smallskip
+        \textit{Resultaat:} afgeronde, technisch gevalideerde PoC
+        voor twee opdrachten en twee generatoren,
+        validatieverslag en herbruikbare sjablonen.
+        \tabularnewline
+        \addlinespace
+
+        \raggedright 5--11 april\par (een week) &
+        \raggedright
+        Op basis van de afgeronde PoC vijf nieuwe
+        opleidingsgerichte opdrachten toevoegen. Opdrachtspecificaties
+        afwerken; controles configureren en waar nodig aanvullen;
+        opdrachtgebonden controles met referentiegevallen valideren.
+        \par\smallskip
+        \textit{Resultaat:} benchmark met vijf nieuwe opdrachten
+        en vastgelegde versies voor de definitieve uitvoeringsreeksen.
+        \tabularnewline
+        \addlinespace
+
+        \raggedright Tweede helft april -- 3 mei &
+        \raggedright
+        Geautomatiseerde Copilot-uitvoeringsreeksen uitvoeren
+        en opvolgen. Gelijktijdig bevindingen en beperkingen
+        bespreken en conclusie en tekst afronden.
+        \par\smallskip
+        \textit{Resultaat:} beoordelingsgegevens,
+        bewijsmateriaal, matrix en finale draft op 3 mei.
+        \tabularnewline
+        \addlinespace
+
 		\raggedright 4--28 mei &
 		\raggedright
 		Feedback verwerken; eindredactie, documentatie,
@@ -424,19 +465,17 @@ De uitvoering wordt gepland vanaf februari 2027, met drie onderzoeksdagen per we
 		\par\smallskip
 		\textit{Resultaat:} definitieve bachelorproef op 28 mei.
 		\tabularnewline
-		
+
 		\bottomrule
-	\end{tabular}
-	
-	\endgroup
+    \end{tabular}
+
+    \endgroup
 \end{minipage}
 \par\medskip
 
-De minimale technische oplevering omvat een gevalideerde keten voor twee opdrachten en twee generatorkoppelingen, met UI-, API- en databankcontroles, herhaalde uitvoeringen, een exporteerbare matrix met bewijs en begrensde inspectieaanwijzingen, en een beknopte docentenhandleiding. Tijdens de PoC worden doorlooptijd, dienstlimieten, kosten en benodigde opvolging geregistreerd om de geplande uitbreiding naar vijf opdrachten en honderd definitieve generaties te beoordelen.
+De technische basis, PoC en benchmark bouwen voort op dezelfde codebasis. De PoC levert de technisch gevalideerde basis met twee opdrachten en twee generatorkoppelingen. Voor de definitieve uitvoeringsreeksen worden op diezelfde basis vijf nieuwe opleidingsgerichte opdrachten toegevoegd. De technische proeven leveren gegevens over doorlooptijd, dienstlimieten, kosten en benodigde opvolging om de geplande honderd definitieve generaties te beoordelen.
 
-Bij vertraging vervallen eerst een eventuele uitgebreide gebruikersinterface en bijkomende afwerking. Daarna kan de omvang van aanvullende opdrachten of uitvoeringsreeksen worden beperkt, met behoud van de minimale technische oplevering en betrouwbare beoordelingen. Zulke aanpassingen worden vóór de definitieve reeksen met de promotor besproken en gemotiveerd vastgelegd op basis van praktische beperkingen, niet op basis van gevonden tekortkomingen.
-
-Na indiening volgt de voorbereiding van de verdediging tijdens EP2.
+Eventuele beperkingen van de onderzoeksomvang worden vóór de definitieve uitvoeringsreeksen met de promotor besproken en gemotiveerd vastgelegd. Daarbij worden eerst bijkomende afwerking en een eventuele uitgebreide gebruikersinterface beperkt. Aanpassingen aan opdrachten of aantallen uitvoeringen worden gebaseerd op haalbaarheidsbevindingen.
 
 %---------- Verwachte resultaten ----------------------------------------------
 
@@ -447,7 +486,7 @@ Na indiening volgt de voorbereiding van de verdediging tijdens EP2.
 
 Verwacht wordt een technisch beproefde, herbruikbare en uitbreidbare benchmark die de keten van codegeneratie tot matrixrapportage automatiseert. Daarbij worden opdrachtdefinities, controles, referentiegevallen en een docentenhandleiding met configuratievoorbeelden en uitbreidingssjablonen opgeleverd.
 
-Een centraal resultaat is de exporteerbare matrix uit de Copilot-uitvoeringsreeksen. Per opdracht en gecontroleerde eis toont zij het verwachte en waargenomen gedrag, beoordelingen en frequenties van tekortkomingen bij beoordeelbare uitvoeringen. Geslaagde, mislukte en niet-beoordeelbare uitkomsten blijven herkenbaar. Verwijzingen verbinden de beoordelingen met code, bewijsmateriaal en onderbouwde inspectieaanwijzingen. Tabel~\ref{tab:matrixvoorbeeld} illustreert één matrixrij met een bijbehorend uitvoeringsdetail; alle gegevens zijn fictief.
+Een centraal resultaat is de exporteerbare matrix uit de Copilot-uitvoeringsreeksen. Per opdracht en gecontroleerde eis toont zij het verwachte en waargenomen gedrag, beoordelingen en frequenties van tekortkomingen bij beoordeelbare uitvoeringen. Geslaagde, mislukte en niet-beoordeelbare uitkomsten blijven herkenbaar. De beoordelingen worden gekoppeld aan code en bewijsmateriaal. Daarnaast bevat de matrix onderbouwde inspectieaanwijzingen die aangeven wat docenten en studenten naar aanleiding van een vastgestelde tekortkoming in de code kunnen onderzoeken. Waar de koppeling met het geteste gedrag uit de code of uitvoeringsgegevens blijkt, verwijzen deze aanwijzingen naar relevante bestanden of methoden als beginpunt voor code-inspectie. Tabel~\ref{tab:matrixvoorbeeld} illustreert één matrixrij met een bijbehorend uitvoeringsdetail; alle gegevens zijn fictief.
 
 \par\medskip
 \noindent\begin{minipage}{\linewidth}
@@ -497,10 +536,8 @@ De verwachte meerwaarde sluit aan bij de persoonlijke aanleiding: algemene waars
 
 \subsection{Verwachte conclusie}
 
-De beschikbare Harbor-koppelingen en uitbreidingspunten bieden een technische basis voor de uitvoeringsketen \autocite{harbor2026agents,harbor2026verifiers}. Samen met de beperkte voorbereidende proeven ondersteunen zij de verwachting dat de benchmark binnen de gekozen stack realiseerbaar is. Modulariteitsprincipes motiveren de verwachting dat generatoren en opdrachtgebonden controles afzonderlijk kunnen worden aangepast \autocite{parnas1972modules}. De validatie moet uitwijzen onder welke voorwaarden dit lukt.
+Verwacht wordt dat het combineren van bestaande frameworkvoorzieningen met eigen onderdelen voor beoordeling, analyse en rapportage een technisch haalbare aanpak vormt voor de beoogde benchmark. Door opdrachtdefinities, generatorkoppelingen en beoordelingscontroles als afzonderlijke onderdelen op te bouwen, moeten opdrachtuitbreiding en generatorwisseling mogelijk zijn zonder de gemeenschappelijke benchmarklogica te wijzigen.
 
-De beschreven kwaliteitsproblemen bij AI-codegeneratie geven aanleiding te verwachten dat sommige toepassingen niet aan alle geselecteerde eisen voldoen \autocite{tambon2025bugs,guo2026backendforge}. Ook wordt variatie tussen uitvoeringen verwacht, gezien de gerapporteerde niet-deterministische codegeneratie \autocite{ouyang2025nondeterminism}. Welke tekortkomingen terugkeren en hoe vaak, moet uit de uitvoeringsreeksen blijken.
-
-Het aantal tekortkomingen is geen succescriterium; ook het uitblijven van terugkerende tekortkomingen blijft een mogelijke uitkomst. Conclusies blijven beperkt tot de onderzochte opdrachten, koppelingen en uitvoeringsomstandigheden.
+De technische validatie moet uitwijzen in hoeverre deze verwachtingen worden waargemaakt. De aantoonbare werking van de benchmark en de controleerbaarheid van de rapportage bepalen daarbij het succes van het onderzoek, ongeacht het aantal aangetroffen tekortkomingen. De uiteindelijke conclusies blijven beperkt tot de onderzochte opdrachten, generatorkoppelingen en uitvoeringsomstandigheden.
 
 
