@@ -5,32 +5,48 @@
 \chapter{\IfLanguageName{dutch}{Inleiding}{Introduction}}%
 \label{ch:inleiding}
 
-De inleiding moet de lezer net genoeg informatie verschaffen om het onderwerp te begrijpen en in te zien waarom de onderzoeksvraag de moeite waard is om te onderzoeken. In de inleiding ga je literatuurverwijzingen beperken, zodat de tekst vlot leesbaar blijft. Je kan de inleiding verder onderverdelen in secties als dit de tekst verduidelijkt. Zaken die aan bod kunnen komen in de inleiding~\autocite{Pollefliet2011}:
 
-\begin{itemize}
-  \item context, achtergrond
-  \item afbakenen van het onderwerp
-  \item verantwoording van het onderwerp, methodologie
-  \item probleemstelling
-  \item onderzoeksdoelstelling
-  \item onderzoeksvraag
-  \item \ldots
-\end{itemize}
+Binnen het traject Full Stack Developer van de bachelor Toegepaste Informatica aan Hogeschool Gent (\hyperlink{afk:hogent}{HOGENT}) leren studenten volledige toepassingen ontwikkelen, waarin gebruikersinterface, backend en gegevensopslag samenwerken \autocite{hogent2026ti}. Via GitHub Education kunnen zij na verificatie van hun studentenstatus gratis toegang krijgen tot GitHub Copilot Student, dat zij bij hun programmeerwerk kunnen inzetten \autocite{github2026studentaccess}. Onderzoek bevestigt dat studenten generatieve AI daadwerkelijk bij het programmeren gebruiken. In een bevraging van \textcite{alpizar2025studentviews} rapporteerde 69\% van de deelnemende Nederlandse hogeschoolstudenten deze hulpmiddelen minstens wekelijks te gebruiken om programmeerfouten te vinden en te herstellen.
+
+% De inleiding moet de lezer net genoeg informatie verschaffen om het onderwerp te begrijpen en in te zien waarom de onderzoeksvraag de moeite waard is om te onderzoeken. In de inleiding ga je literatuurverwijzingen beperken, zodat de tekst vlot leesbaar blijft. Je kan de inleiding verder onderverdelen in secties als dit de tekst verduidelijkt. Zaken die aan bod kunnen komen in de inleiding~\autocite{Pollefliet2011}:
+
+%\begin{itemize}
+%  \item context, achtergrond
+%  \item afbakenen van het onderwerp
+%  \item verantwoording van het onderwerp, methodologie
+%  \item probleemstelling
+%  \item onderzoeksdoelstelling
+%  \item onderzoeksvraag
+%  \item \ldots
+%\end{itemize}
 
 \section{\IfLanguageName{dutch}{Probleemstelling}{Problem Statement}}%
 \label{sec:probleemstelling}
 
-Uit je probleemstelling moet duidelijk zijn dat je onderzoek een meerwaarde heeft voor een concrete doelgroep. De doelgroep moet goed gedefinieerd en afgelijnd zijn. Doelgroepen als ``bedrijven,'' ``KMO's'', systeembeheerders, enz.~zijn nog te vaag. Als je een lijstje kan maken van de personen/organisaties die een meerwaarde zullen vinden in deze bachelorproef (dit is eigenlijk je steekproefkader), dan is dat een indicatie dat de doelgroep goed gedefinieerd is. Dit kan een enkel bedrijf zijn of zelfs één persoon (je co-promotor/opdrachtgever).
+
+Het gebruik van zulke hulpmiddelen betekent echter niet dat studenten de gegenereerde code zelfstandig kunnen doorgronden en beoordelen. \textcite{rahe2025students} onderzochten het gebruik van ChatGPT tijdens een programmeeropdracht met 37 studenten. Bij deelnemers die de chatbot gebruikten, observeerden de auteurs herhaaldelijk dat studenten verkeerd gegenereerde code uitprobeerden en die voor herstel terugstuurden naar de chatbot, in plaats van zelf de code en de foutoorzaak te onderzoeken. De auteurs waarschuwen daarom voor het risico van afhankelijkheid van gegenereerde oplossingen zonder voldoende kritische beoordeling.
+
+Ook een kritische houding biedt op zichzelf onvoldoende zekerheid dat studenten tekortkomingen herkennen. \textcite{park2026aware} onderzochten 61 studenten met eerdere ervaring met AI-programmeerhulpmiddelen. Bij twee Pythonopdrachten kregen zij code aangereikt door een model dat bewust was aangepast om onveilige suggesties te produceren. Respectievelijk 58 en 60 studenten leverden code met de aangebrachte kwetsbaarheid in. Veel deelnemers hadden eerder beveiligingsonderwijs gevolgd en stonden naar eigen zeggen sceptisch tegenover AI-code. De studie toont binnen deze proefopstelling een verschil tussen het onderkennen van risico's en het daadwerkelijk herkennen en aanpakken ervan.
+
+Het belang van deze beoordelingsvaardigheden sluit aan bij Desmedts visie op AI binnen de opleiding. In zijn presentatie over AI en curriculumontwikkeling bespreekt \textcite[slides~11 en~18--20]{desmedt2026curriculum} verdere inzet op AI-geletterdheid, een curriculumdoorlichting en een opleidingsbrede AI-strategie. Daarbij omvat AI-geletterdheid onder meer inzicht in de werking en beperkingen van systemen, ethiek, bias en kritisch nadenken. In zijn opiniebijdrage \emph{Goedkoop maken = duur beoordelen} benadrukt \textcite{desmedt2026beoordelen} dat het produceren van inhoud met AI gemakkelijker wordt, terwijl het beoordelen ervan vakkennis en praktijkervaring blijft vragen. Studenten moeten volgens hem dat beoordelingsvermogen opbouwen door zelf te oefenen en fouten te onderzoeken. Daarnaast pleit hij voor gesprekken waarin studenten hun werk en aanpak kunnen uitleggen.
+
+De concrete aanleiding binnen de HOGENT-casus ligt in de ervaring van de onderzoeker als student in dit traject. Bij de introductie van Copilot kwamen installatie, integratie in de ontwikkelomgeving (\emph{integrated development environment}, \hyperlink{afk:ide}{IDE}) en algemene waarschuwingen voor fouten aan bod. Ook feedback op ingediende, deels AI-gegenereerde code benadrukte het belang van kritisch beoordelen. De onderzoeker miste daarbij echter concrete toelichting op de risico's en op manieren om tekortkomingen in herkenbare opleidingsopdrachten te onderzoeken.
+
+De primaire doelgroep van dit onderzoek bestaat uit docenten binnen het traject Full Stack Developer aan HOGENT. Zij begeleiden studenten die AI-gegenereerde code gebruiken terwijl zij hun vakkennis en beoordelingsvermogen nog ontwikkelen. In de beschreven studentervaring bieden algemene waarschuwingen voor fouten onvoldoende houvast om die code kritisch te onderzoeken. Concreet analysemateriaal rond herkenbare full-stackopdrachten zou docenten dus kunnen helpen om met studenten de beoordelingen van AI-gegenereerde toepassingen te bespreken en vastgestelde tekortkomingen aan de hand van bewijsmateriaal en gerichte code-inspectie verder te onderzoeken.
 
 \section{\IfLanguageName{dutch}{Onderzoeksvraag}{Research question}}%
 \label{sec:onderzoeksvraag}
 
-Wees zo concreet mogelijk bij het formuleren van je onderzoeksvraag. Een onderzoeksvraag is trouwens iets waar nog niemand op dit moment een antwoord heeft (voor zover je kan nagaan). Het opzoeken van bestaande informatie (bv. ``welke tools bestaan er voor deze toepassing?'') is dus geen onderzoeksvraag. Je kan de onderzoeksvraag verder specifiëren in deelvragen. Bv.~als je onderzoek gaat over performantiemetingen, dan 
+De hoofdonderzoeksvraag luidt: {\emph{Hoe kan een uitbreidbare, herbruikbare en geautomatiseerde benchmark worden ontworpen en technisch gevalideerd om controleerbaar vast te leggen in hoeverre AI-gegenereerde full-stacktoepassingen binnen het traject Full Stack Developer aan HOGENT voldoen aan kwaliteitseisen en welke tekortkomingen terugkeren?}}
 
 \section{\IfLanguageName{dutch}{Onderzoeksdoelstelling}{Research objective}}%
 \label{sec:onderzoeksdoelstelling}
 
-Wat is het beoogde resultaat van je bachelorproef? Wat zijn de criteria voor succes? Beschrijf die zo concreet mogelijk. Gaat het bv.\ om een proof-of-concept, een prototype, een verslag met aanbevelingen, een vergelijkende studie, enz.
+Het doel is een herbruikbare, uitbreidbare en geautomatiseerde benchmark te ontwikkelen en technisch te valideren waarmee docenten binnen het traject Full Stack Developer aan HOGENT ook zelf analysemateriaal kunnen samenstellen. Een docentenhandleiding en gedocumenteerde sjablonen moeten docenten ondersteunen bij het zelfstandig gebruiken en uitbreiden van de benchmark. Zij moeten de benchmark met de meegeleverde opdrachten kunnen uitvoeren en herhalen, nieuwe opdrachten kunnen toevoegen en van AI-codegenerator kunnen wisselen, zonder de gemeenschappelijke benchmarklogica te wijzigen.
+
+De benchmark moet beoordelingen en frequenties van tekortkomingen bundelen in een exporteerbare matrix die de resultaten verbindt met code, bewijsmateriaal en onderbouwde inspectieaanwijzingen. Docenten moeten dit analysemateriaal kunnen raadplegen en met studenten bespreken of delen.
+
+De PoC moet de volledige keten van codegeneratie tot matrixrapportage technisch toetsen. Beoordelingen, resultaatverwerking en bewijsverwijzingen moeten overeenkomen met vooraf vastgelegde verwachte uitkomsten. Opdrachtuitbreiding en generatorwisseling moeten volgens de gedocumenteerde procedures mogelijk zijn.
 
 \section{\IfLanguageName{dutch}{Opzet van deze bachelorproef}{Structure of this bachelor thesis}}%
 \label{sec:opzet-bachelorproef}
@@ -47,4 +63,4 @@ In Hoofdstuk~\ref{ch:methodologie} wordt de methodologie toegelicht en worden de
 
 % TODO: Vul hier aan voor je eigen hoofstukken, één of twee zinnen per hoofdstuk
 
-In Hoofdstuk~\ref{ch:conclusie}, tenslotte, wordt de conclusie gegeven en een antwoord geformuleerd op de onderzoeksvragen. Daarbij wordt ook een aanzet gegeven voor toekomstig onderzoek binnen dit domein.
+Deze gedeeltelijke versie omvat de inleiding, literatuurstudie en methodologie. De uitgebreide onderzoeksfasen, resultaten en conclusie worden in de definitieve bachelorproef opgenomen.
